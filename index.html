@@ -1,507 +1,985 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Surprise Bouquet for Sneha</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You, My Baby — A Gift of Flowers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-gift: #f7e9ec;
+    --bg-main: #fdf4f6;
+    --ink: #3c2229;
+    --ink-soft: #75515b;
+    --ink-muted: #9e7782;
+    --rose-deep: #b84a62;
+    --rose-soft: #df8296;
+    --card-bg: rgba(255, 250, 251, 0.86);
+    --card-border: rgba(184, 74, 98, 0.16);
+  }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      background-color: #050507;
-      overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #ffffff;
-    }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-    canvas {
-      display: block;
-      width: 100vw;
-      height: 100vh;
-    }
+  html {
+    scroll-behavior: smooth;
+  }
 
-    /* Initial Prompt Overlay */
-    #prompt-overlay {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, rgba(22, 16, 26, 0.92) 0%, rgba(5, 5, 7, 0.97) 100%);
-      z-index: 10;
-      padding: 24px;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
-    }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-gift);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    #prompt-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+  /* ==================== STAGE 1: GIFT BOX ==================== */
+  #gift-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 50% 42%, #fff8fa 0%, #f7e9ec 62%, #efd8de 100%);
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+    cursor: pointer;
+    user-select: none;
+    padding: 24px;
+  }
 
-    .prompt-card {
-      max-width: 460px;
-      width: 100%;
-      text-align: center;
-      padding: 36px 28px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 182, 215, 0.22);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(10px);
-    }
+  #gift-stage.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 
-    .prompt-text {
-      font-size: clamp(1.2rem, 3.5vw, 1.55rem);
-      line-height: 1.45;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: #ffe8f2;
-      margin-bottom: 28px;
-    }
+  .gift-title {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+    font-weight: 600;
+    color: #3a2027;
+    letter-spacing: 0.01em;
+    margin-bottom: 12px;
+    text-align: center;
+  }
 
-    .btn-group {
-      display: flex;
+  .gift-box-wrap {
+    position: relative;
+    width: 152px;
+    height: 152px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: gentleWobble 2.6s ease-in-out infinite;
+    transition: transform 0.25s ease;
+  }
+
+  #gift-stage:hover .gift-box-wrap {
+    transform: scale(1.05);
+  }
+
+  #gift-stage.is-opening .gift-box-wrap {
+    animation: popOpen 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes gentleWobble {
+    0%, 100% { transform: rotate(0deg) translateY(0px); }
+    18% { transform: rotate(-3.5deg) translateY(-2px); }
+    36% { transform: rotate(3.5deg) translateY(-3px); }
+    54% { transform: rotate(-2deg) translateY(-1px); }
+    72% { transform: rotate(2deg) translateY(0px); }
+  }
+
+  @keyframes popOpen {
+    0% { transform: scale(1); opacity: 1; }
+    45% { transform: scale(1.16) rotate(-2deg); opacity: 1; }
+    100% { transform: scale(1.45); opacity: 0; }
+  }
+
+  .gift-tap-hint {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.35rem, 3.4vw, 1.75rem);
+    color: #5a3842;
+    margin-top: 8px;
+    animation: pulseFade 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulseFade {
+    0%, 100% { opacity: 0.55; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-2px); }
+  }
+
+  /* ==================== STAGE 2: 3D FLOWER TUNNEL ==================== */
+  #tunnel-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.55s ease;
+  }
+
+  #tunnel-stage.is-active {
+    opacity: 1;
+  }
+
+  #tunnel-stage.is-fading {
+    opacity: 0;
+    transition: opacity 1.15s ease;
+  }
+
+  #tunnel-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* ==================== STAGE 3: MAIN LETTER & FLOWERS ==================== */
+  #letter-stage {
+    position: relative;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 12%, rgba(255, 224, 232, 0.75) 0%, transparent 45%),
+      radial-gradient(circle at 85% 28%, rgba(235, 224, 250, 0.65) 0%, transparent 48%),
+      radial-gradient(circle at 50% 85%, rgba(255, 238, 204, 0.55) 0%, transparent 50%),
+      var(--bg-main);
+    opacity: 0;
+    transition: opacity 1.1s ease;
+    padding-bottom: 120px;
+  }
+
+  #letter-stage.is-visible {
+    opacity: 1;
+  }
+
+  #petals-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content-container {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 24px 40px;
+  }
+
+  .hero-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--rose-deep);
+    margin-bottom: 6px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+    font-weight: 500;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  /* Flowers & Notes Section */
+  .flowers-section {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 76px;
+  }
+
+  .flower-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 24px 26px;
+    box-shadow: 0 12px 32px rgba(92, 42, 56, 0.06);
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flower-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .flower-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed rgba(184, 74, 98, 0.2);
+  }
+
+  .flower-icon-box {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: #fff9fa;
+    border: 1px solid rgba(184, 74, 98, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 4px rgba(184, 74, 98, 0.06);
+  }
+
+  .flower-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .flower-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 1.25rem;
+    color: var(--rose-deep);
+    margin-top: 2px;
+  }
+
+  .flower-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .note-block {
+    background: rgba(255, 255, 255, 0.72);
+    border-left: 3px solid var(--rose-soft);
+    border-radius: 0 12px 12px 0;
+    padding: 11px 15px;
+  }
+
+  .note-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rose-deep);
+    margin-bottom: 4px;
+  }
+
+  .note-text {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.26rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* Divider */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 20px auto 52px;
+    color: var(--rose-deep);
+    font-family: 'Caveat', cursive;
+    font-size: 1.45rem;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: "";
+    height: 1px;
+    width: 72px;
+    background: linear-gradient(90deg, transparent, rgba(184, 74, 98, 0.35), transparent);
+  }
+
+  /* Typewriter Letter Section */
+  .letter-card {
+    background: rgba(255, 252, 253, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(184, 74, 98, 0.18);
+    border-radius: 26px;
+    padding: clamp(28px, 6vw, 52px) clamp(24px, 6vw, 48px);
+    box-shadow: 0 18px 46px rgba(88, 36, 50, 0.08);
+    position: relative;
+  }
+
+  .letter-heading {
+    font-family: 'Caveat', cursive;
+    font-size: 1.9rem;
+    color: var(--rose-deep);
+    margin-bottom: 18px;
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.32rem, 2.7vw, 1.58rem);
+    line-height: 1.78;
+    color: var(--ink);
+    min-height: 180px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .typewriter-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.15em;
+    background: var(--rose-deep);
+    margin-left: 3px;
+    vertical-align: -0.14em;
+    animation: blinkCursor 0.85s infinite;
+  }
+
+  .typewriter-cursor.is-done {
+    display: none;
+  }
+
+  @keyframes blinkCursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  .letter-actions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .skip-type-btn {
+    background: transparent;
+    border: 1px solid rgba(184, 74, 98, 0.3);
+    color: var(--rose-deep);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .skip-type-btn:hover {
+    background: rgba(184, 74, 98, 0.08);
+  }
+
+  .skip-type-btn.is-hidden {
+    display: none;
+  }
+
+  /* Closing Signature */
+  .closing-signature {
+    text-align: center;
+    margin-top: 76px;
+    padding-top: 24px;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 1.1s ease, transform 1.1s ease;
+  }
+
+  .closing-signature.is-shown {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .closing-line {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .closing-heart {
+    color: var(--rose-deep);
+    font-size: 1.5rem;
+    display: inline-block;
+    animation: heartBeat 1.8s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.16); }
+    45% { transform: scale(0.96); }
+    65% { transform: scale(1.1); }
+  }
+
+  @media (max-width: 540px) {
+    .flower-card {
+      padding: 20px 18px;
+    }
+    .flower-top {
       gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
     }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 28px;
-      font-size: 1rem;
-      font-weight: 600;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    .flower-icon-box {
+      flex: 0 0 62px;
+      width: 62px;
+      height: 62px;
     }
-
-    #yes-btn {
-      background: linear-gradient(135deg, #ff5e99, #ff85b3);
-      color: #13050c;
-      box-shadow: 0 8px 24px rgba(255, 94, 153, 0.38);
-    }
-
-    #yes-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 12px 28px rgba(255, 94, 153, 0.52);
-    }
-
-    #no-btn {
-      background: rgba(255, 255, 255, 0.09);
-      color: #d6cdd2;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    #no-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    /* Subtle Replay Button */
-    #replay-btn {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 5;
-      padding: 8px 16px;
-      font-size: 0.85rem;
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease, background-color 0.2s ease;
-    }
-
-    #replay-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #replay-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
-  <div id="prompt-overlay">
-    <div class="prompt-card">
-      <p class="prompt-text">click yes to open a surprise bouquet for my cutiepie sneha babyy</p>
-      <div class="btn-group">
-        <button id="yes-btn" type="button">Yes</button>
-        <button id="no-btn" type="button">No</button>
-      </div>
+
+  <!-- STAGE 1: SKETCHY PINK GIFT BOX -->
+  <div id="gift-stage" role="button" tabindex="0" aria-label="Tap to open your gift">
+    <div class="gift-title">For you, my baby.</div>
+    <div class="gift-box-wrap">
+      <svg width="144" height="144" viewBox="0 0 144 144" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft hand-drawn shadow -->
+        <ellipse cx="73" cy="128" rx="44" ry="7" fill="#e5c3cb" fill-opacity="0.65" />
+
+        <!-- Ribbon bow loops -->
+        <path d="M71 42 C56 22, 34 26, 40 41 C45 51, 63 46, 71 43 Z"
+              fill="#f3b4c3" stroke="#2f1a20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M73 42 C88 21, 111 25, 105 40 C100 50, 81 46, 73 43 Z"
+              fill="#f3b4c3" stroke="#2f1a20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="72" cy="43" r="6" fill="#eaa0b2" stroke="#2f1a20" stroke-width="2.5" />
+
+        <!-- Box base -->
+        <path d="M32 63 L112 64 L109 121 L35 120 Z"
+              fill="#f7c5d0" stroke="#2f1a20" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Subtle sketch lines on base -->
+        <path d="M36 67 L38 117" stroke="#2f1a20" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
+        <path d="M107 66 L105 118" stroke="#2f1a20" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
+
+        <!-- Vertical ribbon on base -->
+        <path d="M65 63.5 L79 63.7 L78 120.5 L66 120.3 Z"
+              fill="#ee9cb0" stroke="#2f1a20" stroke-width="2.4" stroke-linejoin="round" />
+
+        <!-- Lid -->
+        <path d="M25 46 L119 47 L117 65 L27 64 Z"
+              fill="#fad1da" stroke="#2f1a20" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Vertical ribbon on lid -->
+        <path d="M65 46.5 L79 46.7 L79 64.5 L65 64.3 Z"
+              fill="#ee9cb0" stroke="#2f1a20" stroke-width="2.4" stroke-linejoin="round" />
+      </svg>
     </div>
+    <div class="gift-tap-hint">(tap to open)</div>
   </div>
 
-  <canvas id="bouquet-canvas"></canvas>
-  <button id="replay-btn" type="button">Replay</button>
+  <!-- STAGE 2: 3D BLOOMING FLOWER TUNNEL -->
+  <div id="tunnel-stage">
+    <canvas id="tunnel-canvas"></canvas>
+  </div>
 
-  <script>
-    const canvas = document.getElementById("bouquet-canvas");
-    const ctx = canvas.getContext("2d");
-    const overlay = document.getElementById("prompt-overlay");
-    const promptText = document.querySelector(".prompt-text");
-    const yesBtn = document.getElementById("yes-btn");
-    const noBtn = document.getElementById("no-btn");
-    const replayBtn = document.getElementById("replay-btn");
+  <!-- STAGE 3: FLOWERS + NOTES + TYPEWRITER LOVE LETTER -->
+  <main id="letter-stage">
+    <canvas id="petals-canvas"></canvas>
 
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let animId = null;
-    let startTime = 0;
-    let flowers = [];
-    let leaves = [];
-    let sparkles = [];
+    <div class="content-container">
+      <header class="hero-header">
+        <div class="hero-eyebrow">Every petal holds a piece of my heart</div>
+        <h1 class="hero-title">Your Favorite Flowers &amp; What They Mean to Me</h1>
+      </header>
 
-    // Palette inspired by the multi-colored lily bouquet in the video
-    const LILY_PALETTES = [
-      { outer: "#e84855", inner: "#ff9aa2", center: "#ffe66d", rib: "#a41623" }, // Coral Red
-      { outer: "#f77f00", inner: "#fcbf49", center: "#fff3b0", rib: "#b84a00" }, // Warm Orange
-      { outer: "#d65db1", inner: "#ff9671", center: "#fff5b8", rib: "#8a2be2" }, // Rose Magenta
-      { outer: "#f4a261", inner: "#ffe8a3", center: "#fff8d6", rib: "#c96a2b" }, // Peach Cream
-      { outer: "#c77dff", inner: "#f3c4fb", center: "#fff0a8", rib: "#7b2cbf" }, // Lavender Pink
-      { outer: "#ff5d8f", inner: "#ffc2d1", center: "#ffe5ec", rib: "#b5175b" }  // Soft Berry
-    ];
+      <!-- HER FAVORITE FLOWERS & NOTES AFTER EACH FLOWER -->
+      <section class="flowers-section" id="flowers-list">
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+        <!-- 1. SUNFLOWERS -->
+        <article class="flower-card">
+          <div class="flower-top">
+            <div class="flower-icon-box" aria-hidden="true">
+              <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                <g fill="#f4b41a" stroke="#8a5a00" stroke-width="1.4">
+                  <ellipse cx="32" cy="10" rx="5" ry="9" />
+                  <ellipse cx="32" cy="54" rx="5" ry="9" />
+                  <ellipse cx="10" cy="32" rx="9" ry="5" />
+                  <ellipse cx="54" cy="32" rx="9" ry="5" />
+                  <ellipse cx="16.5" cy="16.5" rx="5" ry="9" transform="rotate(-45 16.5 16.5)" />
+                  <ellipse cx="47.5" cy="47.5" rx="5" ry="9" transform="rotate(-45 47.5 47.5)" />
+                  <ellipse cx="47.5" cy="16.5" rx="5" ry="9" transform="rotate(45 47.5 16.5)" />
+                  <ellipse cx="16.5" cy="47.5" rx="5" ry="9" transform="rotate(45 16.5 47.5)" />
+                </g>
+                <circle cx="32" cy="32" r="12" fill="#5c3615" stroke="#3b200a" stroke-width="1.8" />
+                <circle cx="29" cy="29" r="1.4" fill="#8c5828" />
+                <circle cx="35" cy="28" r="1.4" fill="#8c5828" />
+                <circle cx="32" cy="34" r="1.4" fill="#8c5828" />
+                <circle cx="28" cy="35" r="1.4" fill="#8c5828" />
+                <circle cx="36" cy="35" r="1.4" fill="#8c5828" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="flower-name">Sunflowers</h2>
+              <div class="flower-subtitle">Warmth, brightness &amp; my favorite light</div>
+            </div>
+          </div>
+          <div class="flower-notes">
+            <div class="note-block">
+              <span class="note-label">How I see you</span>
+              <p class="note-text">I see you as the brightest warmth in my world—someone whose smile and laugh naturally pull the heaviness out of a room and make everything feel softer and alive.</p>
+            </div>
+            <div class="note-block">
+              <span class="note-label">What this flower means to me</span>
+              <p class="note-text">To me, a sunflower is how my heart turns toward you without even thinking. Just like it follows the sun, my eyes and my thoughts always find their way back to you.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. WHITE LILIES -->
+        <article class="flower-card">
+          <div class="flower-top">
+            <div class="flower-icon-box" aria-hidden="true">
+              <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                <path d="M32 10 C38 22, 42 28, 32 35 C22 28, 26 22, 32 10 Z" fill="#fffdfd" stroke="#c89aa6" stroke-width="1.6" />
+                <path d="M12 24 C24 25, 30 28, 32 36 C21 36, 15 32, 12 24 Z" fill="#fff9fb" stroke="#c89aa6" stroke-width="1.6" />
+                <path d="M52 24 C40 25, 34 28, 32 36 C43 36, 49 32, 52 24 Z" fill="#fff9fb" stroke="#c89aa6" stroke-width="1.6" />
+                <path d="M18 48 C24 39, 28 36, 32 36 C29 46, 24 50, 18 48 Z" fill="#fff5f7" stroke="#c89aa6" stroke-width="1.6" />
+                <path d="M46 48 C40 39, 36 36, 32 36 C35 46, 40 50, 46 48 Z" fill="#fff5f7" stroke="#c89aa6" stroke-width="1.6" />
+                <path d="M32 34 L29 22 M32 34 L35 22 M32 34 L32 20" stroke="#d49b35" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="29" cy="21" r="2" fill="#e3a83b" />
+                <circle cx="35" cy="21" r="2" fill="#e3a83b" />
+                <circle cx="32" cy="19" r="2" fill="#e3a83b" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="flower-name">White Lilies</h2>
+              <div class="flower-subtitle">Grace, purity &amp; quiet wonder</div>
+            </div>
+          </div>
+          <div class="flower-notes">
+            <div class="note-block">
+              <span class="note-label">How I see you</span>
+              <p class="note-text">I see you with a rare, effortless grace—like that day in your white dress and heart pendant when even a simple moment with you felt pure, gentle, and unforgettable.</p>
+            </div>
+            <div class="note-block">
+              <span class="note-label">What this flower means to me</span>
+              <p class="note-text">White lilies mean sincere, unhurried love to me—the kind that feels clean and true, and the kind I ask Allah to keep safe and blessed.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. WHITE ROSES -->
+        <article class="flower-card">
+          <div class="flower-top">
+            <div class="flower-icon-box" aria-hidden="true">
+              <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="19" fill="#fff7f9" stroke="#c48e9c" stroke-width="1.6" />
+                <path d="M20 26 C24 17, 40 17, 44 26 C47 34, 41 45, 32 47 C23 45, 17 34, 20 26 Z" fill="#fffdfd" stroke="#c48e9c" stroke-width="1.6" />
+                <path d="M25 29 C28 23, 36 23, 39 29 C41 35, 37 40, 32 41 C27 40, 23 35, 25 29 Z" fill="#fceef2" stroke="#c48e9c" stroke-width="1.6" />
+                <path d="M32 26 C35 26, 37 30, 35 33 C33 36, 29 35, 29 32" stroke="#b87d8c" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="flower-name">White Roses</h2>
+              <div class="flower-subtitle">Devotion, honesty &amp; forever</div>
+            </div>
+          </div>
+          <div class="flower-notes">
+            <div class="note-block">
+              <span class="note-label">How I see you</span>
+              <p class="note-text">I see you as the girl my heart chose on sight and fell even harder for the second time—someone so real and endearing that even my shyness couldn't hide how deeply I care.</p>
+            </div>
+            <div class="note-block">
+              <span class="note-label">What this flower means to me</span>
+              <p class="note-text">To me, white roses stand for lasting devotion—a promise in my heart that I want to cherish you through every season and stand proud of loving you.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. LAVENDER -->
+        <article class="flower-card">
+          <div class="flower-top">
+            <div class="flower-icon-box" aria-hidden="true">
+              <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                <path d="M32 56 L32 18" stroke="#6c8c69" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M32 46 C25 44, 22 39, 23 35 C27 37, 30 41, 32 46 Z" fill="#7fa17c" />
+                <path d="M32 42 C39 40, 42 35, 41 31 C37 33, 34 37, 32 42 Z" fill="#7fa17c" />
+                <ellipse cx="32" cy="14" rx="4.2" ry="5.5" fill="#9f7aea" />
+                <ellipse cx="27.5" cy="20" rx="4.5" ry="5" fill="#8b66dc" />
+                <ellipse cx="36.5" cy="20" rx="4.5" ry="5" fill="#8b66dc" />
+                <ellipse cx="27" cy="27" rx="4.5" ry="5" fill="#a888f0" />
+                <ellipse cx="37" cy="27" rx="4.5" ry="5" fill="#a888f0" />
+                <ellipse cx="32" cy="24" rx="4.2" ry="4.8" fill="#b79bf5" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="flower-name">Lavender</h2>
+              <div class="flower-subtitle">Calmness, peace &amp; lingering memory</div>
+            </div>
+          </div>
+          <div class="flower-notes">
+            <div class="note-block">
+              <span class="note-label">How I see you</span>
+              <p class="note-text">Even when my heart was racing fast and I was shaking with shyness, looking at you brought a calm warmth inside me—like spring arriving and softening every nervous edge.</p>
+            </div>
+            <div class="note-block">
+              <span class="note-label">What this flower means to me</span>
+              <p class="note-text">Lavender means peace and remembrance to me—the quiet comfort of your presence and how every detail of you stays etched in my mind long after the moment passes.</p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="section-divider">A Note From My Heart</div>
+
+      <!-- TYPEWRITER MESSAGE -->
+      <section class="letter-card" id="letter-card">
+        <div class="letter-heading">My Baby,</div>
+        <div class="letter-body" id="typewriter-target"></div><span class="typewriter-cursor" id="typewriter-cursor"></span>
+        <div class="letter-actions">
+          <button type="button" class="skip-type-btn" id="skip-type-btn">Show full note</button>
+        </div>
+      </section>
+
+      <!-- CLOSING SIGNATURE -->
+      <footer class="closing-signature" id="closing-signature">
+        <div class="closing-line">I will always love you</div>
+        <div class="closing-heart" aria-hidden="true">&#10084;</div>
+      </footer>
+    </div>
+  </main>
+
+<script>
+(() => {
+  const FULL_MESSAGE =
+    "ill always brag to everyone im still in love with the girl fell in love that day she was wearing a white dress a heart pendant and forgot her glasses at chillox was the loudest that day i was shy and still looked at her eyes and my heart started beating so fast and my heart felt a warm blow inside it felt like spring the way she smiled,laughed with her eyes getting embarrased when i was shaking out of fear and shyness and in the second date she was laughing as always and guess what i fell harder than before looking at her eyes made me realize no cosmos and galaxies and stars can match her eyes,they are so deep and beautiful knowing even after i know how to swim i still drowned in them youre the one i wanna cherish forever and youre the one ill always keep in my prayers to Allah";
+
+  const giftStage = document.getElementById("gift-stage");
+  const tunnelStage = document.getElementById("tunnel-stage");
+  const tunnelCanvas = document.getElementById("tunnel-canvas");
+  const letterStage = document.getElementById("letter-stage");
+  const petalsCanvas = document.getElementById("petals-canvas");
+  const typewriterTarget = document.getElementById("typewriter-target");
+  const typewriterCursor = document.getElementById("typewriter-cursor");
+  const skipTypeBtn = document.getElementById("skip-type-btn");
+  const closingSignature = document.getElementById("closing-signature");
+
+  let hasOpened = false;
+  let typewriterStarted = false;
+  let typewriterFinished = false;
+  let typeTimer = null;
+
+  function openGift() {
+    if (hasOpened) return;
+    hasOpened = true;
+
+    giftStage.classList.add("is-opening");
+    setTimeout(() => {
+      giftStage.classList.add("is-hidden");
+      startFlowerTunnel();
+    }, 460);
+  }
+
+  giftStage.addEventListener("click", openGift);
+  giftStage.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openGift();
+    }
+  });
+
+  /* ==================== 3D FLOWER TUNNEL ==================== */
+  function startFlowerTunnel() {
+    tunnelStage.classList.add("is-active");
+    const ctx = tunnelCanvas.getContext("2d");
+
+    function resizeTunnel() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      tunnelCanvas.width = window.innerWidth * dpr;
+      tunnelCanvas.height = window.innerHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    resizeTunnel();
+    window.addEventListener("resize", resizeTunnel);
 
-    function createBouquetData() {
-      const baseX = width * 0.5;
-      const baseY = height * 0.86;
-      const scale = Math.min(width / 460, height / 760);
-      const s = Math.max(0.62, Math.min(1.25, scale));
+    const flowerTypes = [
+      { kind: "sunflower", petal: "#f5b82e", center: "#593312" },
+      { kind: "lily", petal: "#ffffff", center: "#e2a83b" },
+      { kind: "rose", petal: "#fff5f7", center: "#e89cb0" },
+      { kind: "lavender", petal: "#9f7aea", center: "#7b689c" }
+    ];
 
-      // Arrangement of stems and lily heads matching the clustered bouquet silhouette
-      const specs = [
-        { dx: -92, topY: -225, ctrlX: -128, size: 54, tilt: -0.45, delay: 0.25, palette: 4 },
-        { dx:  88, topY: -235, ctrlX:  126, size: 56, tilt:  0.42, delay: 0.35, palette: 0 },
-        { dx: -52, topY: -295, ctrlX:  -82, size: 62, tilt: -0.24, delay: 0.45, palette: 2 },
-        { dx:  56, topY: -290, ctrlX:   86, size: 60, tilt:  0.26, delay: 0.55, palette: 1 },
-        { dx:   0, topY: -345, ctrlX:  -18, size: 68, tilt:  0.02, delay: 0.65, palette: 0 },
-        { dx: -72, topY: -175, ctrlX:  -98, size: 50, tilt: -0.58, delay: 0.75, palette: 3 },
-        { dx:  74, topY: -180, ctrlX:  104, size: 52, tilt:  0.55, delay: 0.85, palette: 5 },
-        { dx: -24, topY: -245, ctrlX:   18, size: 58, tilt: -0.10, delay: 0.95, palette: 3 },
-        { dx:  28, topY: -255, ctrlX:  -14, size: 58, tilt:  0.12, delay: 1.05, palette: 4 }
-      ];
-
-      flowers = specs.map((sp, idx) => {
-        const endX = baseX + sp.dx * s;
-        const endY = baseY + sp.topY * s;
-        const ctrlX = baseX + sp.ctrlX * s;
-        const ctrlY = baseY + sp.topY * 0.52 * s;
-        return {
-          id: idx,
-          startX: baseX + (sp.dx * 0.18) * s,
-          startY: baseY,
-          ctrlX,
-          ctrlY,
-          endX,
-          endY,
-          size: sp.size * s,
-          tilt: sp.tilt,
-          delay: sp.delay,
-          growDuration: 1.15,
-          bloomDuration: 0.95,
-          palette: LILY_PALETTES[sp.palette % LILY_PALETTES.length],
-          swayPhase: idx * 0.9
-        };
+    const blooms = [];
+    const totalBlooms = 68;
+    for (let i = 0; i < totalBlooms; i++) {
+      const angle = i * 0.72;
+      const radius = 120 + (i % 6) * 58;
+      blooms.push({
+        angle,
+        radius,
+        z: 160 + i * 38,
+        spin: (Math.random() - 0.5) * 0.03,
+        rot: Math.random() * Math.PI * 2,
+        type: flowerTypes[i % flowerTypes.length]
       });
+    }
 
-      // Lower foliage & grass blades around the base
-      leaves = [];
-      for (let i = 0; i < 24; i++) {
-        const t = i / 23;
-        const spread = (t - 0.5) * 210 * s;
-        const bladeHeight = (95 + ((i * 37) % 115)) * s;
-        leaves.push({
-          x0: baseX + spread * 0.25,
-          y0: baseY + 6,
-          x1: baseX + spread * 0.85,
-          y1: baseY - bladeHeight * 0.55,
-          x2: baseX + spread * 1.15,
-          y2: baseY - bladeHeight,
-          delay: 0.05 + (i % 7) * 0.08,
-          duration: 0.85,
-          width: (3.2 + (i % 3) * 1.1) * s
+    function drawMiniFlower(x, y, scale, rot, type) {
+      if (scale <= 0.04) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.scale(scale, scale);
+
+      if (type.kind === "lavender") {
+        ctx.strokeStyle = "#6c8c69";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(0, 18);
+        ctx.lineTo(0, -14);
+        ctx.stroke();
+
+        const buds = [
+          [0, -14], [-5, -8], [5, -8], [-5, -1], [5, -1], [0, 4]
+        ];
+        buds.forEach(([bx, by]) => {
+          ctx.fillStyle = type.petal;
+          ctx.beginPath();
+          ctx.ellipse(bx, by, 4.5, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
         });
-      }
-
-      // Soft ambient dust/sparkles
-      sparkles = Array.from({ length: 36 }, (_, i) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 0.8 + Math.random() * 1.7,
-        speed: 0.2 + Math.random() * 0.45,
-        phase: i * 0.7
-      }));
-    }
-
-    function quadPoint(t, p0, p1, p2) {
-      const inv = 1 - t;
-      return inv * inv * p0 + 2 * inv * t * p1 + t * t * p2;
-    }
-
-    function clamp01(v) {
-      return Math.max(0, Math.min(1, v));
-    }
-
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
-    }
-
-    function drawStippledSegment(x, y, radius, color, alpha = 1) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawLeaves(elapsed) {
-      for (const leaf of leaves) {
-        const p = easeOutCubic(clamp01((elapsed - leaf.delay) / leaf.duration));
-        if (p <= 0) continue;
-
-        const steps = Math.floor(26 * p);
-        for (let i = 0; i <= steps; i++) {
-          const t = (i / 26) * p;
-          const px = quadPoint(t, leaf.x0, leaf.x1, leaf.x2);
-          const py = quadPoint(t, leaf.y0, leaf.y1, leaf.y2);
-          const taper = Math.sin(t * Math.PI) * leaf.width + 0.8;
-
-          // Subtle stippled / pixel-textured stem strokes
-          drawStippledSegment(px, py, taper * 0.65, "#4f8a3e", 0.85);
-          if (i % 2 === 0) {
-            drawStippledSegment(px + taper * 0.5, py - 1, taper * 0.45, "#7ac15a", 0.65);
-          }
-        }
-      }
-    }
-
-    function drawStem(flower, elapsed, sway) {
-      const p = easeOutCubic(clamp01((elapsed - flower.delay) / flower.growDuration));
-      if (p <= 0) return { x: flower.startX, y: flower.startY, done: false };
-
-      const steps = 42;
-      const maxStep = Math.floor(steps * p);
-      let tipX = flower.startX;
-      let tipY = flower.startY;
-
-      for (let i = 0; i <= maxStep; i++) {
-        const t = (i / steps) * p;
-        const swayOffset = sway * Math.pow(t, 1.5);
-        const px = quadPoint(t, flower.startX, flower.ctrlX, flower.endX) + swayOffset;
-        const py = quadPoint(t, flower.startY, flower.ctrlY, flower.endY);
-
-        drawStippledSegment(px, py, 2.3, "#3d732e", 0.9);
-        if (i % 3 === 0) {
-          drawStippledSegment(px - 1.5, py + 1, 1.5, "#6eb552", 0.7);
-        }
-
-        // Small leaves along the stem
-        if (i === 14 || i === 26) {
-          const side = i === 14 ? -1 : 1;
-          for (let k = 1; k <= 7; k++) {
-            const lt = k / 7;
-            const lx = px + side * lt * 18 * Math.sin(lt * Math.PI * 0.85);
-            const ly = py - lt * 12;
-            drawStippledSegment(lx, ly, 2.1 * (1 - lt * 0.35), "#5ca343", 0.85);
-          }
-        }
-
-        tipX = px;
-        tipY = py;
-      }
-
-      return { x: tipX, y: tipY, done: p >= 1 };
-    }
-
-    function drawLilyPetal(cx, cy, angle, length, width, bloom, palette, index) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(angle);
-
-      // Stippled/textured lily petal built from layered dot rows
-      const rows = 14;
-      const cols = 7;
-
-      for (let r = 1; r <= rows; r++) {
-        const v = (r / rows) * bloom;
-        if (v <= 0.02) continue;
-
-        // Lily petals flare wider toward the middle-outer third and taper to a pointed tip
-        const envelope = Math.sin(Math.pow(v, 0.72) * Math.PI);
-        const rowWidth = width * envelope;
-        const yPos = -v * length;
-        const curveArch = Math.sin(v * Math.PI) * 3.5;
-
-        for (let c = -cols; c <= cols; c++) {
-          const u = c / cols;
-          const xPos = u * rowWidth;
-          const distFromCenter = Math.abs(u);
-
-          // Color blending from rich outer edge to lighter inner/center and central rib
-          let color = palette.outer;
-          if (distFromCenter < 0.22) {
-            color = palette.rib;
-          } else if (v < 0.45) {
-            color = palette.center;
-          } else if (distFromCenter < 0.68) {
-            color = palette.inner;
-          }
-
-          const dotSize = Math.max(1.1, (2.2 - distFromCenter * 0.7) * (0.65 + 0.35 * bloom));
-          const jitterX = Math.sin(r * 13.7 + c * 7.3 + index) * 0.7;
-          const jitterY = Math.cos(r * 11.1 + c * 5.9 + index) * 0.7;
-
-          ctx.fillStyle = color;
-          ctx.globalAlpha = 0.88;
-          ctx.beginPath();
-          ctx.arc(xPos + jitterX, yPos + curveArch + jitterY, dotSize, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      ctx.restore();
-    }
-
-    function drawLilyHead(flower, tip, elapsed, sway) {
-      const bloomStart = flower.delay + flower.growDuration * 0.72;
-      const bloom = easeOutCubic(clamp01((elapsed - bloomStart) / flower.bloomDuration));
-      if (bloom <= 0) return;
-
-      const cx = tip.x;
-      const cy = tip.y;
-      const baseAngle = flower.tilt + sway * 0.012;
-
-      // 6 lily petals arranged in two staggered whorls (back & front)
-      const petalCount = 6;
-      for (let i = 0; i < petalCount; i++) {
-        const spread = (i - (petalCount - 1) / 2) * 0.56;
-        const angle = baseAngle + spread;
-        const len = flower.size * (i % 2 === 0 ? 1.0 : 0.9);
-        const wid = flower.size * 0.28;
-        drawLilyPetal(cx, cy, angle, len, wid, bloom, flower.palette, i);
-      }
-
-      // Delicate stamens extending from the center
-      if (bloom > 0.35) {
-        const stamenP = clamp01((bloom - 0.35) / 0.65);
-        for (let s = -2; s <= 2; s++) {
-          const sAngle = baseAngle + s * 0.24;
-          const sLen = flower.size * 0.46 * stamenP;
-          const sx = cx + Math.sin(sAngle) * sLen;
-          const sy = cy - Math.cos(sAngle) * sLen;
-
+      } else {
+        const petalCount = type.kind === "sunflower" ? 12 : 6;
+        for (let p = 0; p < petalCount; p++) {
           ctx.save();
-          ctx.strokeStyle = "#f7e396";
+          ctx.rotate((p * Math.PI * 2) / petalCount);
+          ctx.fillStyle = type.petal;
+          ctx.strokeStyle = "rgba(140, 82, 98, 0.25)";
           ctx.lineWidth = 1.2;
-          ctx.globalAlpha = 0.85 * stamenP;
           ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.quadraticCurveTo(
-            cx + Math.sin(sAngle + s * 0.15) * (sLen * 0.55),
-            cy - Math.cos(sAngle + s * 0.15) * (sLen * 0.55),
-            sx,
-            sy
-          );
-          ctx.stroke();
-
-          // Anther tip
-          ctx.fillStyle = "#b54814";
-          ctx.beginPath();
-          ctx.arc(sx, sy, 2.1 * stamenP, 0, Math.PI * 2);
+          ctx.ellipse(0, -13, type.kind === "sunflower" ? 4.5 : 7, 11, 0, 0, Math.PI * 2);
           ctx.fill();
+          ctx.stroke();
           ctx.restore();
         }
+        ctx.fillStyle = type.center;
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    const startTime = performance.now();
+    const duration = 2350;
+    let revealedMain = false;
+
+    function renderTunnel(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      const grad = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(w, h) * 0.72);
+      grad.addColorStop(0, "#fff8fa");
+      grad.addColorStop(0.55, "#f8e4ea");
+      grad.addColorStop(1, "#e8c8d3");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      const speed = 15 + progress * 22;
+      const fov = 420;
+
+      // Sort farthest to nearest
+      const projected = blooms
+        .map((b) => {
+          b.z -= speed;
+          b.rot += b.spin;
+          b.angle += 0.008;
+          if (b.z < 24) {
+            b.z += totalBlooms * 38;
+          }
+          const scale = fov / (fov + b.z);
+          const x = cx + Math.cos(b.angle) * b.radius * scale;
+          const y = cy + Math.sin(b.angle) * b.radius * scale;
+          return { b, x, y, scale };
+        })
+        .sort((a, b) => b.b.z - a.b.z);
+
+      projected.forEach(({ b, x, y, scale }) => {
+        drawMiniFlower(x, y, scale * 1.55, b.rot, b.type);
+      });
+
+      if (progress > 0.62 && !revealedMain) {
+        revealedMain = true;
+        letterStage.classList.add("is-visible");
+        initScrollReveals();
+        startFloatingPetals();
+      }
+
+      if (progress > 0.76) {
+        tunnelStage.classList.add("is-fading");
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(renderTunnel);
+      } else {
+        tunnelStage.classList.remove("is-active");
+        window.removeEventListener("resize", resizeTunnel);
       }
     }
 
-    function drawSparkles(now) {
-      for (const sp of sparkles) {
-        const y = (sp.y - now * 0.015 * sp.speed + height) % height;
-        const alpha = 0.2 + 0.35 * Math.sin(now * 0.002 + sp.phase);
-        drawStippledSegment(sp.x, y, sp.r, "#ffd6e7", Math.max(0.05, alpha));
-      }
-    }
+    requestAnimationFrame(renderTunnel);
+  }
 
-    function render(now) {
-      if (!startTime) startTime = now;
-      const elapsed = (now - startTime) / 1000;
+  /* ==================== SCROLL REVEAL & TYPEWRITER ==================== */
+  function initScrollReveals() {
+    const cards = document.querySelectorAll(".flower-card");
+    const letterCard = document.getElementById("letter-card");
 
-      ctx.clearRect(0, 0, width, height);
-      drawSparkles(now);
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    cards.forEach((c) => cardObserver.observe(c));
 
-      const gentleSway = Math.sin(now * 0.0016) * 4.5;
-
-      drawLeaves(elapsed);
-
-      let allFinished = true;
-      for (const flower of flowers) {
-        const tip = drawStem(flower, elapsed, gentleSway);
-        drawLilyHead(flower, tip, elapsed, gentleSway);
-
-        const totalTime = flower.delay + flower.growDuration * 0.72 + flower.bloomDuration;
-        if (elapsed < totalTime) {
-          allFinished = false;
+    // Also reveal first card right away if in view
+    setTimeout(() => {
+      cards.forEach((c) => {
+        const rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          c.classList.add("is-revealed");
         }
-      }
+      });
+    }, 120);
 
-      if (allFinished) {
-        replayBtn.classList.add("visible");
-      }
+    const letterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !typewriterStarted) {
+            startTypewriter();
+            letterObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    letterObserver.observe(letterCard);
+  }
 
-      animId = requestAnimationFrame(render);
+  function startTypewriter() {
+    if (typewriterStarted) return;
+    typewriterStarted = true;
+
+    let idx = 0;
+    function step() {
+      if (idx < FULL_MESSAGE.length) {
+        typewriterTarget.textContent += FULL_MESSAGE.charAt(idx);
+        const ch = FULL_MESSAGE.charAt(idx);
+        idx++;
+        const delay = (ch === "," || ch === ".") ? 95 : 28;
+        typeTimer = setTimeout(step, delay);
+      } else {
+        finishTypewriter();
+      }
+    }
+    step();
+  }
+
+  function finishTypewriter() {
+    if (typewriterFinished) return;
+    typewriterFinished = true;
+    clearTimeout(typeTimer);
+    typewriterTarget.textContent = FULL_MESSAGE;
+    typewriterCursor.classList.add("is-done");
+    skipTypeBtn.classList.add("is-hidden");
+
+    setTimeout(() => {
+      closingSignature.classList.add("is-shown");
+    }, 350);
+  }
+
+  skipTypeBtn.addEventListener("click", finishTypewriter);
+
+  /* ==================== TRANSLUCENT FLOATING PETALS ==================== */
+  function startFloatingPetals() {
+    const ctx = petalsCanvas.getContext("2d");
+
+    function resizePetals() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      petalsCanvas.width = window.innerWidth * dpr;
+      petalsCanvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizePetals();
+    window.addEventListener("resize", resizePetals);
+
+    const palette = [
+      "rgba(247, 178, 196, 0.34)",
+      "rgba(255, 224, 130, 0.28)",
+      "rgba(216, 190, 248, 0.30)",
+      "rgba(255, 250, 252, 0.45)"
+    ];
+
+    const petals = Array.from({ length: 24 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      rx: 6 + Math.random() * 6,
+      ry: 10 + Math.random() * 8,
+      vy: 0.45 + Math.random() * 0.75,
+      vx: -0.25 + Math.random() * 0.5,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (-0.012 + Math.random() * 0.024),
+      swayPhase: Math.random() * Math.PI * 2,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    }));
+
+    function drawPetals() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      petals.forEach((p) => {
+        p.swayPhase += 0.015;
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.35;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        if (p.y > h + 30) {
+          p.y = -24;
+          p.x = Math.random() * w;
+        }
+        if (p.x < -30) p.x = w + 24;
+        if (p.x > w + 30) p.x = -24;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      requestAnimationFrame(drawPetals);
     }
 
-    function startAnimation() {
-      if (animId) cancelAnimationFrame(animId);
-      replayBtn.classList.remove("visible");
-      resize();
-      createBouquetData();
-      startTime = 0;
-      animId = requestAnimationFrame(render);
-    }
-
-    yesBtn.addEventListener("click", () => {
-      overlay.classList.add("hidden");
-      startAnimation();
-    });
-
-    noBtn.addEventListener("click", () => {
-      promptText.textContent = "come on sneha babyy, click yes for your surprise bouquet";
-    });
-
-    replayBtn.addEventListener("click", () => {
-      startAnimation();
-    });
-
-    window.addEventListener("resize", () => {
-      resize();
-      createBouquetData();
-    });
-
-    resize();
-    createBouquetData();
-  </script>
+    requestAnimationFrame(drawPetals);
+  }
+})();
+</script>
 </body>
 </html>
