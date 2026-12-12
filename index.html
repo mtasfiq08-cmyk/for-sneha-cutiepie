@@ -446,31 +446,24 @@
     <div class="gift-title">For you, my baby.</div>
     <div class="gift-box-wrap">
       <svg width="144" height="144" viewBox="0 0 144 144" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Soft hand-drawn shadow -->
         <ellipse cx="73" cy="128" rx="44" ry="7" fill="#e5c3cb" fill-opacity="0.65" />
 
-        <!-- Ribbon bow loops -->
         <path d="M71 42 C56 22, 34 26, 40 41 C45 51, 63 46, 71 43 Z"
               fill="#f3b4c3" stroke="#2f1a20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M73 42 C88 21, 111 25, 105 40 C100 50, 81 46, 73 43 Z"
               fill="#f3b4c3" stroke="#2f1a20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
         <circle cx="72" cy="43" r="6" fill="#eaa0b2" stroke="#2f1a20" stroke-width="2.5" />
 
-        <!-- Box base -->
         <path d="M32 63 L112 64 L109 121 L35 120 Z"
               fill="#f7c5d0" stroke="#2f1a20" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-        <!-- Subtle sketch lines on base -->
         <path d="M36 67 L38 117" stroke="#2f1a20" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
         <path d="M107 66 L105 118" stroke="#2f1a20" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
 
-        <!-- Vertical ribbon on base -->
         <path d="M65 63.5 L79 63.7 L78 120.5 L66 120.3 Z"
               fill="#ee9cb0" stroke="#2f1a20" stroke-width="2.4" stroke-linejoin="round" />
 
-        <!-- Lid -->
         <path d="M25 46 L119 47 L117 65 L27 64 Z"
               fill="#fad1da" stroke="#2f1a20" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-        <!-- Vertical ribbon on lid -->
         <path d="M65 46.5 L79 46.7 L79 64.5 L65 64.3 Z"
               fill="#ee9cb0" stroke="#2f1a20" stroke-width="2.4" stroke-linejoin="round" />
       </svg>
@@ -478,7 +471,7 @@
     <div class="gift-tap-hint">(tap to open)</div>
   </div>
 
-  <!-- STAGE 2: 3D BLOOMING FLOWER TUNNEL -->
+  <!-- STAGE 2: 3D FLOWER TUNNEL -->
   <div id="tunnel-stage">
     <canvas id="tunnel-canvas"></canvas>
   </div>
@@ -527,7 +520,7 @@
           <div class="flower-notes">
             <div class="note-block">
               <span class="note-label">How I see you</span>
-              <p class="note-text">I see you as the brightest warmth in my world—someone whose smile and laugh naturally pull the heaviness out of a room and make everything feel softer and alive.</p>
+              <p class="note-text">I see you as the brightest warmth in my world—someone whose smile and laugh naturally lift the heaviness out of a room and make everything feel softer and alive.</p>
             </div>
             <div class="note-block">
               <span class="note-label">What this flower means to me</span>
@@ -654,7 +647,7 @@
 <script>
 (() => {
   const FULL_MESSAGE =
-    "ill always brag to everyone im still in love with the girl fell in love that day she was wearing a white dress a heart pendant and forgot her glasses at chillox was the loudest that day i was shy and still looked at her eyes and my heart started beating so fast and my heart felt a warm blow inside it felt like spring the way she smiled,laughed with her eyes getting embarrased when i was shaking out of fear and shyness and in the second date she was laughing as always and guess what i fell harder than before looking at her eyes made me realize no cosmos and galaxies and stars can match her eyes,they are so deep and beautiful knowing even after i know how to swim i still drowned in them youre the one i wanna cherish forever and youre the one ill always keep in my prayers to Allah";
+    "I'll always brag to everyone that I'm still in love with the girl I fell in love with that day. She was wearing a white dress and a heart pendant, and she forgot her glasses at Chillox—which was the loudest that day. I was shy, and I still looked into her eyes, and my heart started beating so fast. My heart felt a warm glow inside—it felt like spring the way she smiled and laughed with her eyes, getting embarrassed while I was shaking out of fear and shyness. And on the second date, she was laughing as always, and guess what? I fell harder than before. Looking into her eyes made me realize no cosmos, galaxies, or stars can match them. They are so deep and beautiful that even knowing how to swim, I still drowned in them. You're the one I want to cherish forever, and you're the one I'll always keep in my prayers to Allah.";
 
   const giftStage = document.getElementById("gift-stage");
   const tunnelStage = document.getElementById("tunnel-stage");
@@ -795,7 +788,6 @@
       const speed = 15 + progress * 22;
       const fov = 420;
 
-      // Sort farthest to nearest
       const projected = blooms
         .map((b) => {
           b.z -= speed;
@@ -855,7 +847,6 @@
     );
     cards.forEach((c) => cardObserver.observe(c));
 
-    // Also reveal first card right away if in view
     setTimeout(() => {
       cards.forEach((c) => {
         const rect = c.getBoundingClientRect();
@@ -889,7 +880,7 @@
         typewriterTarget.textContent += FULL_MESSAGE.charAt(idx);
         const ch = FULL_MESSAGE.charAt(idx);
         idx++;
-        const delay = (ch === "," || ch === ".") ? 95 : 28;
+        const delay = (ch === "," || ch === "." || ch === "?") ? 95 : 28;
         typeTimer = setTimeout(step, delay);
       } else {
         finishTypewriter();
