@@ -3,26 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Tiny Note For Sneha</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>For You — White Lilies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-top: #ffeaf2;
-      --bg-mid: #fff4f8;
-      --bg-bottom: #ffdce9;
-      --card-bg: #ffffff;
-      --pink-primary: #f06292;
-      --pink-primary-hover: #e34b80;
-      --pink-soft: #fff0f5;
-      --pink-pill-bg: #ffe4ee;
-      --pink-pill-text: #d84376;
-      --pink-border: #f7bfd2;
-      --text-main: #4a3540;
-      --text-muted: #8a6e7b;
-      --shadow-card: 0 22px 55px rgba(227, 94, 140, 0.16), 0 6px 18px rgba(227, 94, 140, 0.08);
-      --shadow-btn: 0 10px 24px rgba(240, 98, 146, 0.34);
+      --bg-cream: #fbf9f5;
+      --bg-warm: #f3ede2;
+      --paper: #fffdf9;
+      --ink: #2a2522;
+      --muted: #6e645c;
+      --accent: #8c6d53;
+      --accent-soft: rgba(140, 109, 83, 0.14);
+      --border: rgba(140, 109, 83, 0.22);
     }
 
     * {
@@ -31,580 +25,466 @@
       padding: 0;
     }
 
-    html, body {
-      min-height: 100vh;
-      width: 100%;
-      overflow-x: hidden;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: var(--text-main);
-      background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
-    }
-
     body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #fffdf9 0%, var(--bg-cream) 55%, var(--bg-warm) 100%);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 16px;
+      padding: 24px 16px;
+      overflow-x: hidden;
       position: relative;
     }
 
-    /* Ambient floating hearts & sparkles (pure CSS, zero images) */
-    .ambient-layer {
+    /* Ambient floating white lilies background */
+    .lily-field {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      overflow: hidden;
       z-index: 0;
-    }
-
-    .ambient-shape {
-      position: absolute;
-      opacity: 0.28;
-      color: #f48fb1;
-      animation: floatSlow 9s ease-in-out infinite;
-      user-select: none;
-    }
-
-    .ambient-shape.s1 { top: 8%; left: 10%; font-size: 18px; animation-delay: 0s; }
-    .ambient-shape.s2 { top: 16%; right: 12%; font-size: 22px; animation-delay: 1.8s; }
-    .ambient-shape.s3 { bottom: 18%; left: 8%; font-size: 20px; animation-delay: 3.1s; }
-    .ambient-shape.s4 { bottom: 12%; right: 14%; font-size: 16px; animation-delay: 4.5s; }
-    .ambient-shape.s5 { top: 48%; left: 5%; font-size: 14px; animation-delay: 2.4s; }
-    .ambient-shape.s6 { top: 55%; right: 6%; font-size: 15px; animation-delay: 5.2s; }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-12px) rotate(6deg); }
-    }
-
-    /* Main Card Container */
-    .card-wrapper {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 430px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: 28px;
-      padding: 24px 24px 22px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(247, 191, 210, 0.45);
-      position: relative;
       overflow: hidden;
-      transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
-    .card-header {
+    .floating-lily {
+      position: absolute;
+      bottom: -90px;
+      opacity: 0;
+      animation: floatLily linear infinite;
+      filter: drop-shadow(0 6px 14px rgba(60, 48, 35, 0.08));
+    }
+
+    @keyframes floatLily {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.72;
+      }
+      50% {
+        transform: translateY(-52vh) translateX(18px) rotate(10deg) scale(1);
+        opacity: 0.68;
+      }
+      88% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(-14px) rotate(-8deg) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      min-height: 460px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      min-height: 28px;
-    }
-
-    .icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: var(--pink-soft);
-      color: var(--pink-pill-text);
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      font-size: 15px;
-      transition: background 0.2s ease, transform 0.15s ease;
-      flex-shrink: 0;
     }
 
-    .icon-btn:hover {
-      background: var(--pink-pill-bg);
-      transform: scale(1.06);
+    .screen {
+      display: none;
+      width: 100%;
+      animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .icon-btn.hidden {
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 6px;
-      background: #fce4ec;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 20%;
-      background: linear-gradient(90deg, #f48fb1, #f06292);
-      border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .corner-heart {
-      font-size: 18px;
-      color: var(--pink-primary);
-      user-select: none;
-      flex-shrink: 0;
-    }
-
-    /* Step Content */
-    .step-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      animation: fadeSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    .screen.active {
+      display: block;
     }
 
     @keyframes fadeSlideIn {
       from {
         opacity: 0;
-        transform: translateY(10px) scale(0.985);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
-    .pill-badge {
-      display: inline-block;
-      background: var(--pink-pill-bg);
-      color: var(--pink-pill-text);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+    /* Screen 0: Surprise Entry */
+    .surprise-card {
+      text-align: center;
+      padding: 48px 28px;
+      background: rgba(255, 253, 249, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(42, 37, 34, 0.06);
+    }
+
+    .hero-lily {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      animation: gentlePulse 3.4s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.05) rotate(2deg); }
+    }
+
+    .surprise-sub {
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .script-title {
-      font-family: 'Dancing Script', 'Brush Script MT', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(30px, 7vw, 38px);
-      font-weight: 700;
-      color: #d84376;
-      line-height: 1.18;
+      color: var(--accent);
       margin-bottom: 10px;
+      font-weight: 600;
     }
 
-    .subtitle {
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      max-width: 340px;
-    }
-
-    /* Dashed Inner Note Box */
-    .dashed-box {
-      width: 100%;
-      background: #fff9fb;
-      border: 1.5px dashed var(--pink-border);
-      border-radius: 20px;
-      padding: 18px 18px;
-      text-align: left;
-      margin-bottom: 20px;
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: var(--text-main);
-    }
-
-    .dashed-box p + p {
+    .surprise-btn {
       margin-top: 12px;
-    }
-
-    .highlight {
-      color: #d84376;
-      font-weight: 600;
-    }
-
-    .quote-chip {
-      background: #fff0f5;
-      border-left: 3px solid var(--pink-primary);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-style: italic;
-      color: #6d4c5c;
-      margin-bottom: 14px;
-    }
-
-    /* Buttons */
-    .btn-group {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn-row {
-      width: 100%;
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #f4729f 0%, #e94d84 100%);
-      color: #ffffff;
+      background: var(--ink);
+      color: #fffdf9;
       border: none;
+      padding: 15px 32px;
       border-radius: 999px;
-      padding: 13px 26px;
-      font-size: 14.5px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: var(--shadow-btn);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
-      min-height: 46px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.03);
-      box-shadow: 0 12px 28px rgba(240, 98, 146, 0.42);
-    }
-
-    .btn-primary:active {
-      transform: translateY(1px) scale(0.985);
-    }
-
-    .btn-secondary {
-      background: #fff5f8;
-      color: var(--pink-pill-text);
-      border: 1px solid #f7bfd2;
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
-      min-height: 46px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-secondary:hover {
-      background: #ffe8f0;
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-muted);
-      border: none;
-      font-size: 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
       font-weight: 500;
-      font-family: inherit;
       cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 999px;
-      transition: color 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 24px rgba(42, 37, 34, 0.18);
     }
 
-    .btn-ghost:hover {
-      color: var(--pink-pill-text);
-      background: var(--pink-soft);
+    .surprise-btn:hover {
+      transform: translateY(-2px);
+      background: #3d3530;
+      box-shadow: 0 14px 28px rgba(42, 37, 34, 0.24);
     }
 
-    .micro-note {
-      margin-top: 12px;
-      font-size: 12px;
-      color: #a38594;
+    /* Letter Pages */
+    .letter-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 34px 28px;
+      box-shadow: 0 22px 54px rgba(42, 37, 34, 0.07);
+      position: relative;
     }
 
-    .inline-nudge {
-      width: 100%;
-      background: #fff0f5;
-      border: 1px solid #f7bfd2;
-      color: #b83260;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 13px;
-      line-height: 1.45;
-      margin-bottom: 14px;
-      animation: fadeSlideIn 0.25s ease;
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--accent-soft);
     }
 
-    .footer-tag {
-      margin-top: 20px;
-      padding-top: 12px;
-      border-top: 1px solid #fcebf1;
-      font-size: 10.5px;
+    .page-indicator {
+      font-size: 0.78rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #bfa3b0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .mini-lily {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.24rem, 2.3vw, 1.45rem);
+      line-height: 1.72;
+      color: var(--ink);
+    }
+
+    .letter-body p {
+      margin-bottom: 18px;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .signoff {
+      margin-top: 22px;
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--ink);
+    }
+
+    .letter-footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .nav-btn.primary {
+      background: var(--ink);
+      color: #fffdf9;
+      border-color: var(--ink);
+    }
+
+    .nav-btn.primary:hover {
+      background: #3d3530;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Final Screen (Restart) */
+    .final-card {
       text-align: center;
+      padding: 50px 30px;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 22px 54px rgba(42, 37, 34, 0.07);
     }
 
-    /* Confetti burst hearts */
-    .burst-heart {
-      position: fixed;
-      pointer-events: none;
-      z-index: 99;
-      font-size: 18px;
-      animation: burstFly 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .final-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.45;
+      max-width: 460px;
+      margin: 14px auto 26px;
+      color: var(--ink);
     }
 
-    @keyframes burstFly {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.6) rotate(0deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
-      }
+    .restart-link {
+      background: none;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    @media (max-width: 420px) {
-      .card {
-        padding: 20px 18px 18px;
-        border-radius: 24px;
+    .restart-link:hover {
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    @media (max-width: 520px) {
+      .letter-card {
+        padding: 26px 20px 22px;
+        border-radius: 20px;
       }
-      .dashed-box {
-        padding: 15px 14px;
-        font-size: 14px;
+      .surprise-card, .final-card {
+        padding: 36px 20px;
+        border-radius: 22px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-layer" aria-hidden="true">
-    <span class="ambient-shape s1">&#10047;</span>
-    <span class="ambient-shape s2">&#9825;</span>
-    <span class="ambient-shape s3">&#10048;</span>
-    <span class="ambient-shape s4">&#9825;</span>
-    <span class="ambient-shape s5">&#10022;</span>
-    <span class="ambient-shape s6">&#10047;</span>
-  </div>
+  <!-- Reusable White Lily SVG Template -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="white-lily-shape">
+        <!-- Back petals -->
+        <path d="M50 52 C34 30, 18 22, 10 34 C18 46, 33 52, 50 52 Z" fill="#f7f4ec" stroke="#d8cfc0" stroke-width="1.2"/>
+        <path d="M50 52 C66 30, 82 22, 90 34 C82 46, 67 52, 50 52 Z" fill="#f7f4ec" stroke="#d8cfc0" stroke-width="1.2"/>
+        <path d="M50 52 C32 48, 16 56, 18 70 C32 70, 44 62, 50 52 Z" fill="#f4efe4" stroke="#d8cfc0" stroke-width="1.2"/>
+        <path d="M50 52 C68 48, 84 56, 82 70 C68 70, 56 62, 50 52 Z" fill="#f4efe4" stroke="#d8cfc0" stroke-width="1.2"/>
+        <!-- Top & Bottom main petals -->
+        <path d="M50 52 C38 30, 42 10, 50 8 C58 10, 62 30, 50 52 Z" fill="#ffffff" stroke="#d8cfc0" stroke-width="1.3"/>
+        <path d="M50 52 C38 68, 42 88, 50 92 C58 88, 62 68, 50 52 Z" fill="#faf7f0" stroke="#d8cfc0" stroke-width="1.3"/>
+        <!-- Subtle green throat & stamens -->
+        <circle cx="50" cy="52" r="5" fill="#c7d1a8"/>
+        <line x1="50" y1="52" x2="43" y2="39" stroke="#9eb074" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="43" cy="39" r="2.2" fill="#d99b38"/>
+        <line x1="50" y1="52" x2="57" y2="39" stroke="#9eb074" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="57" cy="39" r="2.2" fill="#d99b38"/>
+        <line x1="50" y1="52" x2="41" y2="54" stroke="#9eb074" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="41" cy="54" r="2.2" fill="#d99b38"/>
+        <line x1="50" y1="52" x2="59" y2="54" stroke="#9eb074" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="59" cy="54" r="2.2" fill="#d99b38"/>
+      </g>
+    </defs>
+  </svg>
 
-  <main class="card-wrapper">
-    <section class="card" aria-live="polite">
-      <header class="card-header">
-        <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Previous note">
-          &#8592;
-        </button>
-        <div class="progress-track" aria-label="Note progress">
-          <div id="progressFill" class="progress-fill"></div>
+  <div class="lily-field" id="lilyField"></div>
+
+  <main class="stage">
+    <!-- Screen 0: Tap for a Surprise -->
+    <section class="screen active" id="screen-0">
+      <div class="surprise-card">
+        <svg class="hero-lily" viewBox="0 0 100 100">
+          <use href="#white-lily-shape"></use>
+        </svg>
+        <p class="surprise-sub">White Lilies For You</p>
+        <button class="surprise-btn" onclick="goToScreen(1)">Tap for a surprise</button>
+      </div>
+    </section>
+
+    <!-- Screen 1 -->
+    <section class="screen" id="screen-1">
+      <div class="letter-card">
+        <div class="letter-header">
+          <span class="page-indicator">Note 1 of 4</span>
+          <svg class="mini-lily" viewBox="0 0 100 100"><use href="#white-lily-shape"></use></svg>
         </div>
-        <span class="corner-heart" aria-hidden="true">&#10084;</span>
-      </header>
+        <div class="letter-body">
+          <p>Hey MS. BEAUTIFULLY BEAUTIFUL,</p>
+          <p>
+            I’m writing this because my head is still spinning from everything that happened today. When you surprised me with that celebration, I was completely caught off guard (you could honestly be an actress). Honestly, I was so stunned and mesmerized seeing you that time felt like it stopped ticking around you. Every beat of my heart was screaming at me to just reach out and hold your hand. I’m still sorry I was late getting to the spot, and reading that cute diary afterward—full of your confessions and inner thoughts—made me fall for you even harder than I already had. Ahh, how lucky am I?
+          </p>
+        </div>
+        <div class="letter-footer">
+          <button class="nav-btn" onclick="goToScreen(0)">Back</button>
+          <button class="nav-btn primary" onclick="goToScreen(2)">Next</button>
+        </div>
+      </div>
+    </section>
 
-      <div id="stepContainer"></div>
+    <!-- Screen 2 -->
+    <section class="screen" id="screen-2">
+      <div class="letter-card">
+        <div class="letter-header">
+          <span class="page-indicator">Note 2 of 4</span>
+          <svg class="mini-lily" viewBox="0 0 100 100"><use href="#white-lily-shape"></use></svg>
+        </div>
+        <div class="letter-body">
+          <p>
+            That’s why what happened on the call hurts a little, because I need you to know the truth about where my mind was. I wasn’t staring at Soha in that way at all. The whole time, my head was on you—thinking about how gorgeous your wine-colored saree looked, how the churis clinked, how cleanly that pearl necklace sat at your neck, and how every single detail of you felt completely perfect.
+          </p>
+        </div>
+        <div class="letter-footer">
+          <button class="nav-btn" onclick="goToScreen(1)">Back</button>
+          <button class="nav-btn primary" onclick="goToScreen(3)">Next</button>
+        </div>
+      </div>
+    </section>
 
-      <div class="footer-tag">Made with a little extra heart</div>
+    <!-- Screen 3 -->
+    <section class="screen" id="screen-3">
+      <div class="letter-card">
+        <div class="letter-header">
+          <span class="page-indicator">Note 3 of 4</span>
+          <svg class="mini-lily" viewBox="0 0 100 100"><use href="#white-lily-shape"></use></svg>
+        </div>
+        <div class="letter-body">
+          <p>
+            Ahhh, how do I even explain how beautiful you were? I don’t know why I texted Soha and said all that nonsense, but you were just so breathtaking—I was eager to hold your hand, yet afraid of whether it would be alright. After all, I was the one who made you wait so long, and I’m so sorry.
+          </p>
+          <p>
+            Still, I’m high just thinking about you—how beautiful your eyes were, and how everything else seemed tiny compared to that little diary. I will cherish it for my whole life. I’ve read every word; I was seeing the girl in that diary whom I fell in love with, and it felt like I could hear your calming voice right here. I loved it so much.
+          </p>
+        </div>
+        <div class="letter-footer">
+          <button class="nav-btn" onclick="goToScreen(2)">Back</button>
+          <button class="nav-btn primary" onclick="goToScreen(4)">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4 -->
+    <section class="screen" id="screen-4">
+      <div class="letter-card">
+        <div class="letter-header">
+          <span class="page-indicator">Note 4 of 4</span>
+          <svg class="mini-lily" viewBox="0 0 100 100"><use href="#white-lily-shape"></use></svg>
+        </div>
+        <div class="letter-body">
+          <p>
+            You’re the one who made the whole day unforgettable, and I’m crazy about you. Let’s meet soon so I can hold your hand properly this time without any regrets—and no matter what, I’ll hug you for sure this time. I was feeling empty; you’re the best, and I love you so much more than you can imagine.
+          </p>
+          <div class="signoff">
+            Yours,<br />
+            stupidly in love with you,<br />
+            Tashfik
+          </div>
+        </div>
+        <div class="letter-footer">
+          <button class="nav-btn" onclick="goToScreen(3)">Back</button>
+          <button class="nav-btn primary" onclick="goToScreen(5)">Finish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 5: Ending & Restart -->
+    <section class="screen" id="screen-5">
+      <div class="final-card">
+        <svg class="hero-lily" viewBox="0 0 100 100">
+          <use href="#white-lily-shape"></use>
+        </svg>
+        <p class="final-quote">Every petal carries what words barely hold.</p>
+        <button class="restart-link" onclick="goToScreen(0)">&lt;restart&gt;</button>
+      </div>
     </section>
   </main>
 
   <script>
-    (function () {
-      const steps = [
-        {
-          badge: "A tiny note for Sneha",
-          title: "Hey Sneha... can we talk?",
-          subtitle: "I read what you said, and I need you to know how I truly feel about you.",
-          boxHtml: null,
-          primaryText: "Open my note",
-          secondaryText: null,
-          microNote: "psst... made with a whole lot of heart"
-        },
-        {
-          badge: "From my heart, honestly",
-          title: "Sneha, please hear me out.",
-          subtitle: "You shouldn't ever have to question how you are seen or loved by me.",
-          boxHtml: `
-            <div class="quote-chip">
-              "Anyways I just realized that I am pretty enough to be lusted, not pretty enough to be yearned and loved"
-            </div>
-            <p>Reading that honestly broke my heart, because <span class="highlight">that couldn't be further from how I see you.</span></p>
-            <p>I don't just want you on the surface—I care about your mind, your heart, and everything that makes you who you are.</p>
-          `,
-          primaryText: "Keep reading",
-          secondaryText: null,
-          microNote: null
-        },
-        {
-          badge: "What you mean to me",
-          title: "I do yearn for you, Sneha.",
-          subtitle: "Not just for a moment. I choose you, miss you, and cherish you.",
-          boxHtml: `
-            <p>Sneha, to me you are <span class="highlight">so much more than pretty</span>—you're the person whose laugh stays in my head, whose silence feels like peace, and whose presence makes everything softer.</p>
-            <p>I think about you even when nothing reminds me of you. <span class="highlight">You don't ever have to beg to be yearned for or loved</span>—you already have that from me.</p>
-          `,
-          primaryText: "I hear you",
-          secondaryText: "Still doubting it?",
-          nudgeText: "It's okay if you're doubting it right now—I'm not going anywhere, and I'll keep reminding you until you believe it.",
-          microNote: null
-        },
-        {
-          badge: "My promise to you",
-          title: "I'm here for you, always.",
-          subtitle: "On your best days, your worst days, and every quiet day in between.",
-          boxHtml: `
-            <p>I'm here to <span class="highlight">notice the little things</span> you do, listen when your voice gets quiet, and stay even when things aren't effortless.</p>
-            <p>I'm not leaving, and I'm not just here for a moment—<span class="highlight">I'm here for all of you, always.</span></p>
-          `,
-          primaryText: "One last thing...",
-          secondaryText: null,
-          microNote: null
-        },
-        {
-          badge: "Always & forever",
-          title: "Sneha, I'm always in your corner.",
-          subtitle: "Whenever your mind gets loud, come back and read this.",
-          boxHtml: `
-            <p>You are <span class="highlight">worth yearning for, worth waiting for, and worth loving properly</span>—and I'm right here to give you that every single day.</p>
-            <p>No matter what happens or how you're feeling, <span class="highlight">I'm here for you always.</span></p>
-          `,
-          primaryText: "Send a little heart back",
-          secondaryText: "Read again",
-          microNote: "Tap to send a heart"
-        }
-      ];
-
-      let currentStep = 0;
-      let showedNudge = false;
-      let sentHeartBack = false;
-
-      const stepContainer = document.getElementById("stepContainer");
-      const progressFill = document.getElementById("progressFill");
-      const backBtn = document.getElementById("backBtn");
-
-      function spawnHeartBurst(originEl) {
-        const rect = originEl
-          ? originEl.getBoundingClientRect()
-          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const symbols = ["\u2665", "\u2764", "\u2728", "\u2661"];
-
-        for (let i = 0; i < 16; i++) {
-          const el = document.createElement("span");
-          el.className = "burst-heart";
-          el.textContent = symbols[i % symbols.length];
-          el.style.left = cx + "px";
-          el.style.top = cy + "px";
-          el.style.color = i % 2 === 0 ? "#f06292" : "#f48fb1";
-          const angle = (Math.PI * 2 * i) / 16 + (Math.random() * 0.3 - 0.15);
-          const dist = 60 + Math.random() * 90;
-          el.style.setProperty("--tx", Math.cos(angle) * dist + "px");
-          el.style.setProperty("--ty", Math.sin(angle) * dist - 30 + "px");
-          el.style.setProperty("--rot", (Math.random() * 60 - 30) + "deg");
-          document.body.appendChild(el);
-          setTimeout(function () {
-            el.remove();
-          }, 1300);
-        }
+    function goToScreen(index) {
+      const screens = document.querySelectorAll('.screen');
+      screens.forEach((s) => s.classList.remove('active'));
+      const target = document.getElementById(`screen-${index}`);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+    }
 
-      function render() {
-        const step = steps[currentStep];
-        const progressPct = ((currentStep + 1) / steps.length) * 100;
-        progressFill.style.width = progressPct + "%";
+    // Spawn gentle drifting white lilies in the background
+    const lilyField = document.getElementById('lilyField');
+    const lilyCount = 12;
 
-        if (currentStep > 0) {
-          backBtn.classList.remove("hidden");
-        } else {
-          backBtn.classList.add("hidden");
-        }
+    for (let i = 0; i < lilyCount; i++) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.classList.add('floating-lily');
 
-        let html = '<div class="step-content">';
-        html += '<span class="pill-badge">' + step.badge + "</span>";
-        html += '<h1 class="script-title">' + step.title + "</h1>";
-        html += '<p class="subtitle">' + step.subtitle + "</p>";
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#white-lily-shape');
+      svg.appendChild(use);
 
-        if (step.boxHtml) {
-          html += '<div class="dashed-box">' + step.boxHtml + "</div>";
-        }
+      const size = 34 + Math.random() * 34;
+      const left = Math.random() * 94;
+      const duration = 14 + Math.random() * 12;
+      const delay = -(Math.random() * duration);
 
-        if (showedNudge && step.nudgeText) {
-          html += '<div class="inline-nudge">' + step.nudgeText + "</div>";
-        }
+      svg.style.width = `${size}px`;
+      svg.style.height = `${size}px`;
+      svg.style.left = `${left}%`;
+      svg.style.animationDuration = `${duration}s`;
+      svg.style.animationDelay = `${delay}s`;
 
-        if (currentStep === steps.length - 1 && sentHeartBack) {
-          html += '<div class="inline-nudge">Heart received. Always here for you.</div>';
-        }
-
-        html += '<div class="btn-group">';
-        if (step.secondaryText) {
-          html += '<div class="btn-row">';
-          html += '<button id="primaryBtn" class="btn-primary" type="button">' + step.primaryText + "</button>";
-          html += '<button id="secondaryBtn" class="btn-secondary" type="button">' + step.secondaryText + "</button>";
-          html += "</div>";
-        } else {
-          html += '<button id="primaryBtn" class="btn-primary" type="button">' + step.primaryText + "</button>";
-        }
-        html += "</div>";
-
-        if (step.microNote) {
-          html += '<p class="micro-note">' + step.microNote + "</p>";
-        }
-
-        html += "</div>";
-        stepContainer.innerHTML = html;
-
-        const primaryBtn = document.getElementById("primaryBtn");
-        const secondaryBtn = document.getElementById("secondaryBtn");
-
-        primaryBtn.addEventListener("click", function () {
-          if (currentStep < steps.length - 1) {
-            currentStep += 1;
-            showedNudge = false;
-            render();
-            if (currentStep === steps.length - 1) {
-              spawnHeartBurst(null);
-            }
-          } else {
-            sentHeartBack = true;
-            spawnHeartBurst(primaryBtn);
-            render();
-          }
-        });
-
-        if (secondaryBtn) {
-          secondaryBtn.addEventListener("click", function () {
-            if (currentStep === steps.length - 1) {
-              currentStep = 0;
-              showedNudge = false;
-              sentHeartBack = false;
-              render();
-            } else {
-              showedNudge = true;
-              render();
-            }
-          });
-        }
-      }
-
-      backBtn.addEventListener("click", function () {
-        if (currentStep > 0) {
-          currentStep -= 1;
-          showedNudge = false;
-          render();
-        }
-      });
-
-      render();
-    })();
+      lilyField.appendChild(svg);
+    }
   </script>
 </body>
 </html>
