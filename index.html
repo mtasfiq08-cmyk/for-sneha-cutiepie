@@ -3,488 +3,386 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For You — White Lilies</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>I Love You, Sneha</title>
   <style>
-    :root {
-      --bg-cream: #fbf9f5;
-      --bg-warm: #f3ede2;
-      --paper: #fffdf9;
-      --ink: #2a2522;
-      --muted: #6e645c;
-      --accent: #8c6d53;
-      --accent-soft: rgba(140, 109, 83, 0.14);
-      --border: rgba(140, 109, 83, 0.22);
-    }
-
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #fffdf9 0%, var(--bg-cream) 55%, var(--bg-warm) 100%);
-      color: var(--ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Ambient floating white lilies background */
-    .lily-field {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
+      background: radial-gradient(circle at 50% 45%, #230820 0%, #0d0311 45%, #030106 100%);
       overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #fff;
+      cursor: grab;
+      user-select: none;
     }
 
-    .floating-lily {
-      position: absolute;
-      bottom: -90px;
-      opacity: 0;
-      animation: floatLily linear infinite;
-      filter: drop-shadow(0 6px 14px rgba(60, 48, 35, 0.08));
+    body:active {
+      cursor: grabbing;
     }
 
-    @keyframes floatLily {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.72;
-      }
-      50% {
-        transform: translateY(-52vh) translateX(18px) rotate(10deg) scale(1);
-        opacity: 0.68;
-      }
-      88% {
-        opacity: 0.55;
-      }
-      100% {
-        transform: translateY(-112vh) translateX(-14px) rotate(-8deg) scale(0.95);
-        opacity: 0;
-      }
-    }
-
-    .stage {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 680px;
-      min-height: 460px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .screen {
-      display: none;
-      width: 100%;
-      animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .screen.active {
+    canvas {
       display: block;
+      width: 100%;
+      height: 100%;
     }
 
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Screen 0: Surprise Entry */
-    .surprise-card {
+    .title {
+      position: fixed;
+      top: 6%;
+      left: 50%;
+      transform: translateX(-50%);
       text-align: center;
-      padding: 48px 28px;
-      background: rgba(255, 253, 249, 0.84);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      box-shadow: 0 20px 50px rgba(42, 37, 34, 0.06);
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeIn 2.2s ease forwards 0.6s;
     }
 
-    .hero-lily {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 20px;
-      animation: gentlePulse 3.4s ease-in-out infinite;
+    .title h1 {
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #ffe4f1;
+      text-shadow:
+        0 0 12px rgba(255, 105, 180, 0.9),
+        0 0 28px rgba(255, 20, 147, 0.65),
+        0 0 50px rgba(255, 20, 147, 0.35);
     }
 
-    @keyframes gentlePulse {
-      0%, 100% { transform: scale(1) rotate(-2deg); }
-      50% { transform: scale(1.05) rotate(2deg); }
-    }
-
-    .surprise-sub {
-      font-size: 0.82rem;
-      letter-spacing: 0.16em;
+    .hint {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 600;
+      color: rgba(255, 210, 232, 0.55);
+      pointer-events: none;
+      z-index: 10;
     }
 
-    .surprise-btn {
-      margin-top: 12px;
-      background: var(--ink);
-      color: #fffdf9;
-      border: none;
-      padding: 15px 32px;
-      border-radius: 999px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 10px 24px rgba(42, 37, 34, 0.18);
-    }
-
-    .surprise-btn:hover {
-      transform: translateY(-2px);
-      background: #3d3530;
-      box-shadow: 0 14px 28px rgba(42, 37, 34, 0.24);
-    }
-
-    /* Letter Pages */
-    .letter-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 36px 34px 28px;
-      box-shadow: 0 22px 54px rgba(42, 37, 34, 0.07);
-      position: relative;
-    }
-
-    .letter-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--accent-soft);
-    }
-
-    .page-indicator {
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .mini-lily {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-
-    .letter-body {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.24rem, 2.3vw, 1.45rem);
-      line-height: 1.72;
-      color: var(--ink);
-    }
-
-    .letter-body p {
-      margin-bottom: 18px;
-    }
-
-    .letter-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    .signoff {
-      margin-top: 22px;
-      font-style: italic;
-      font-size: 1.32rem;
-      color: var(--ink);
-    }
-
-    .letter-footer {
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: 1px solid var(--accent-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .nav-btn {
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--border);
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover:not(:disabled) {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .nav-btn.primary {
-      background: var(--ink);
-      color: #fffdf9;
-      border-color: var(--ink);
-    }
-
-    .nav-btn.primary:hover {
-      background: #3d3530;
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-
-    /* Final Screen (Restart) */
-    .final-card {
-      text-align: center;
-      padding: 50px 30px;
-      background: rgba(255, 253, 249, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      box-shadow: 0 22px 54px rgba(42, 37, 34, 0.07);
-    }
-
-    .final-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      line-height: 1.45;
-      max-width: 460px;
-      margin: 14px auto 26px;
-      color: var(--ink);
-    }
-
-    .restart-link {
-      background: none;
-      border: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      color: var(--accent);
-      font-weight: 600;
-      cursor: pointer;
-      letter-spacing: 0.04em;
-      padding: 8px 14px;
-      border-radius: 999px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .restart-link:hover {
-      background: var(--accent-soft);
-      color: var(--ink);
-    }
-
-    @media (max-width: 520px) {
-      .letter-card {
-        padding: 26px 20px 22px;
-        border-radius: 20px;
-      }
-      .surprise-card, .final-card {
-        padding: 36px 20px;
-        border-radius: 22px;
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
     }
   </style>
 </head>
 <body>
-  <!-- Reusable White Lily SVG Template -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <g id="white-lily-shape">
-        <!-- Back petals -->
-        <path d="M50 52 C34 30, 18 22, 10 34 C18 46, 33 52, 50 52 Z" fill="#f7f4ec" stroke="#d8cfc0" stroke-width="1.2"/>
-        <path d="M50 52 C66 30, 82 22, 90 34 C82 46, 67 52, 50 52 Z" fill="#f7f4ec" stroke="#d8cfc0" stroke-width="1.2"/>
-        <path d="M50 52 C32 48, 16 56, 18 70 C32 70, 44 62, 50 52 Z" fill="#f4efe4" stroke="#d8cfc0" stroke-width="1.2"/>
-        <path d="M50 52 C68 48, 84 56, 82 70 C68 70, 56 62, 50 52 Z" fill="#f4efe4" stroke="#d8cfc0" stroke-width="1.2"/>
-        <!-- Top & Bottom main petals -->
-        <path d="M50 52 C38 30, 42 10, 50 8 C58 10, 62 30, 50 52 Z" fill="#ffffff" stroke="#d8cfc0" stroke-width="1.3"/>
-        <path d="M50 52 C38 68, 42 88, 50 92 C58 88, 62 68, 50 52 Z" fill="#faf7f0" stroke="#d8cfc0" stroke-width="1.3"/>
-        <!-- Subtle green throat & stamens -->
-        <circle cx="50" cy="52" r="5" fill="#c7d1a8"/>
-        <line x1="50" y1="52" x2="43" y2="39" stroke="#9eb074" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="43" cy="39" r="2.2" fill="#d99b38"/>
-        <line x1="50" y1="52" x2="57" y2="39" stroke="#9eb074" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="57" cy="39" r="2.2" fill="#d99b38"/>
-        <line x1="50" y1="52" x2="41" y2="54" stroke="#9eb074" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="41" cy="54" r="2.2" fill="#d99b38"/>
-        <line x1="50" y1="52" x2="59" y2="54" stroke="#9eb074" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="59" cy="54" r="2.2" fill="#d99b38"/>
-      </g>
-    </defs>
-  </svg>
-
-  <div class="lily-field" id="lilyField"></div>
-
-  <main class="stage">
-    <!-- Screen 0: Tap for a Surprise -->
-    <section class="screen active" id="screen-0">
-      <div class="surprise-card">
-        <svg class="hero-lily" viewBox="0 0 100 100">
-          <use href="#white-lily-shape"></use>
-        </svg>
-        <p class="surprise-sub">White Lilies For You</p>
-        <button class="surprise-btn" onclick="goToScreen(1)">Tap for a surprise</button>
-      </div>
-    </section>
-
-    <!-- Screen 1 -->
-    <section class="screen" id="screen-1">
-      <div class="letter-card">
-        <div class="letter-header">
-          <span class="page-indicator">Note 1 of 4</span>
-          <svg class="mini-lily" viewBox="0 0 100 100"><use href="#white-lily-shape"></use></svg>
-        </div>
-        <div class="letter-body">
-          <p>Hey MS. BEAUTIFULLY BEAUTIFUL,</p>
-          <p>
-            I’m writing this because my head is still spinning from everything that happened today. When you surprised me with that celebration, I was completely caught off guard (you could honestly be an actress). Honestly, I was so stunned and mesmerized seeing you that time felt like it stopped ticking around you. Every beat of my heart was screaming at me to just reach out and hold your hand. I’m still sorry I was late getting to the spot, and reading that cute diary afterward—full of your confessions and inner thoughts—made me fall for you even harder than I already had. Ahh, how lucky am I?
-          </p>
-        </div>
-        <div class="letter-footer">
-          <button class="nav-btn" onclick="goToScreen(0)">Back</button>
-          <button class="nav-btn primary" onclick="goToScreen(2)">Next</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Screen 2 -->
-    <section class="screen" id="screen-2">
-      <div class="letter-card">
-        <div class="letter-header">
-          <span class="page-indicator">Note 2 of 4</span>
-          <svg class="mini-lily" viewBox="0 0 100 100"><use href="#white-lily-shape"></use></svg>
-        </div>
-        <div class="letter-body">
-          <p>
-            That’s why what happened on the call hurts a little, because I need you to know the truth about where my mind was. I wasn’t staring at Soha in that way at all. The whole time, my head was on you—thinking about how gorgeous your wine-colored saree looked, how the churis clinked, how cleanly that pearl necklace sat at your neck, and how every single detail of you felt completely perfect.
-          </p>
-        </div>
-        <div class="letter-footer">
-          <button class="nav-btn" onclick="goToScreen(1)">Back</button>
-          <button class="nav-btn primary" onclick="goToScreen(3)">Next</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Screen 3 -->
-    <section class="screen" id="screen-3">
-      <div class="letter-card">
-        <div class="letter-header">
-          <span class="page-indicator">Note 3 of 4</span>
-          <svg class="mini-lily" viewBox="0 0 100 100"><use href="#white-lily-shape"></use></svg>
-        </div>
-        <div class="letter-body">
-          <p>
-            Ahhh, how do I even explain how beautiful you were? I don’t know why I texted Soha and said all that nonsense, but you were just so breathtaking—I was eager to hold your hand, yet afraid of whether it would be alright. After all, I was the one who made you wait so long, and I’m so sorry.
-          </p>
-          <p>
-            Still, I’m high just thinking about you—how beautiful your eyes were, and how everything else seemed tiny compared to that little diary. I will cherish it for my whole life. I’ve read every word; I was seeing the girl in that diary whom I fell in love with, and it felt like I could hear your calming voice right here. I loved it so much.
-          </p>
-        </div>
-        <div class="letter-footer">
-          <button class="nav-btn" onclick="goToScreen(2)">Back</button>
-          <button class="nav-btn primary" onclick="goToScreen(4)">Next</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Screen 4 -->
-    <section class="screen" id="screen-4">
-      <div class="letter-card">
-        <div class="letter-header">
-          <span class="page-indicator">Note 4 of 4</span>
-          <svg class="mini-lily" viewBox="0 0 100 100"><use href="#white-lily-shape"></use></svg>
-        </div>
-        <div class="letter-body">
-          <p>
-            You’re the one who made the whole day unforgettable, and I’m crazy about you. Let’s meet soon so I can hold your hand properly this time without any regrets—and no matter what, I’ll hug you for sure this time. I was feeling empty; you’re the best, and I love you so much more than you can imagine.
-          </p>
-          <div class="signoff">
-            Yours,<br />
-            stupidly in love with you,<br />
-            Tashfik
-          </div>
-        </div>
-        <div class="letter-footer">
-          <button class="nav-btn" onclick="goToScreen(3)">Back</button>
-          <button class="nav-btn primary" onclick="goToScreen(5)">Finish</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Screen 5: Ending & Restart -->
-    <section class="screen" id="screen-5">
-      <div class="final-card">
-        <svg class="hero-lily" viewBox="0 0 100 100">
-          <use href="#white-lily-shape"></use>
-        </svg>
-        <p class="final-quote">Every petal carries what words barely hold.</p>
-        <button class="restart-link" onclick="goToScreen(0)">&lt;restart&gt;</button>
-      </div>
-    </section>
-  </main>
+  <div class="title">
+    <h1>I love you, Sneha</h1>
+  </div>
+  <canvas id="scene"></canvas>
+  <div class="hint">Drag to rotate · Scroll or pinch to zoom · Click to replay bloom</div>
 
   <script>
-    function goToScreen(index) {
-      const screens = document.querySelectorAll('.screen');
-      screens.forEach((s) => s.classList.remove('active'));
-      const target = document.getElementById(`screen-${index}`);
-      if (target) {
-        target.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+
+    let width, height, dpr;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Background stars
+    const stars = Array.from({ length: 160 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.8 + 0.3,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.008 + Math.random() * 0.02,
+      cross: Math.random() < 0.14
+    }));
+
+    // Floating fairy dust around the rose
+    const dust = Array.from({ length: 140 }, () => {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 40 + Math.random() * 240;
+      return {
+        angle,
+        dist,
+        yOffset: (Math.random() - 0.5) * 380,
+        speed: (Math.random() - 0.5) * 0.006,
+        size: Math.random() * 2 + 0.6,
+        phase: Math.random() * Math.PI * 2
+      };
+    });
+
+    // Generate rose text items arranged in 3D Fibonacci spiral petals
+    const textPoints = [];
+    const totalLayers = 320;
+    const goldenAngle = 2.399963229728653;
+
+    for (let i = 0; i < totalLayers; i++) {
+      const t = i / (totalLayers - 1); // 0 = center bud, 1 = outer petals
+      const theta = i * goldenAngle;
+      const radiusBase = Math.pow(t, 0.72) * 185;
+      const layerWave = Math.sin(t * Math.PI * 6) * 10;
+
+      // Cup shape for bud, opening into a lush rose
+      const r = radiusBase + layerWave;
+      const yCup = (1 - t) * 42 - Math.pow(t, 2.2) * 58 + Math.cos(theta * 5) * (8 * t);
+
+      const x = Math.cos(theta) * r;
+      const z = Math.sin(theta) * r;
+
+      const phrases = [
+        "I love you, Sneha",
+        "I love you Sneha ♥",
+        "Sneha, I love you",
+        "I love you, Sneha"
+      ];
+
+      textPoints.push({
+        baseX: x,
+        baseY: yCup - 35,
+        baseZ: z,
+        t,
+        theta,
+        phrase: phrases[i % phrases.length],
+        hue: 332 + (1 - t) * 20 + (Math.random() - 0.5) * 10,
+        light: 62 + (1 - t) * 24,
+        scale: 0.72 + t * 0.48
+      });
+    }
+
+    // Generate sparkling stem points
+    const stemPoints = [];
+    for (let i = 0; i < 150; i++) {
+      const s = i / 149;
+      const x = Math.sin(s * Math.PI * 0.9) * 18 - s * 10;
+      const y = 35 + s * 280;
+      const z = Math.cos(s * Math.PI * 0.5) * 8;
+      stemPoints.push({
+        x: x + (Math.random() - 0.5) * 5,
+        y,
+        z: z + (Math.random() - 0.5) * 5,
+        size: 1.2 + Math.random() * 1.8,
+        alpha: 0.5 + Math.random() * 0.5
+      });
+    }
+
+    // Generate sparkling leaves
+    function addLeaf(anchorY, dir, len, tilt) {
+      for (let i = 0; i < 120; i++) {
+        const u = Math.random(); // along leaf length
+        const v = (Math.random() - 0.5) * 2; // across width
+        const widthEnv = Math.sin(u * Math.PI) * 28;
+        const lx = dir * (u * len);
+        const ly = anchorY + v * widthEnv * 0.75 + u * tilt;
+        const lz = Math.sin(u * Math.PI) * 12 * dir;
+        stemPoints.push({
+          x: lx,
+          y: ly,
+          z: lz,
+          size: 0.9 + Math.random() * 1.7,
+          alpha: 0.45 + Math.random() * 0.55
+        });
       }
     }
+    addLeaf(155, -1, 95, -24);
+    addLeaf(205, 1, 105, -18);
 
-    // Spawn gentle drifting white lilies in the background
-    const lilyField = document.getElementById('lilyField');
-    const lilyCount = 12;
+    // Interactive camera controls
+    let rotY = 0;
+    let rotX = 0.42;
+    let zoom = 1;
+    let targetZoom = 1;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let bloomStart = performance.now();
 
-    for (let i = 0; i < lilyCount; i++) {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('viewBox', '0 0 100 100');
-      svg.classList.add('floating-lily');
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
 
-      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-      use.setAttribute('href', '#white-lily-shape');
-      svg.appendChild(use);
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      rotY += dx * 0.008;
+      rotX = Math.max(-0.5, Math.min(1.25, rotX + dy * 0.006));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
 
-      const size = 34 + Math.random() * 34;
-      const left = Math.random() * 94;
-      const duration = 14 + Math.random() * 12;
-      const delay = -(Math.random() * duration);
+    window.addEventListener("pointerup", () => {
+      dragging = false;
+    });
 
-      svg.style.width = `${size}px`;
-      svg.style.height = `${size}px`;
-      svg.style.left = `${left}%`;
-      svg.style.animationDuration = `${duration}s`;
-      svg.style.animationDelay = `${delay}s`;
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      targetZoom *= e.deltaY < 0 ? 1.12 : 0.89;
+      targetZoom = Math.max(0.65, Math.min(3.8, targetZoom));
+    }, { passive: false });
 
-      lilyField.appendChild(svg);
+    canvas.addEventListener("click", (e) => {
+      if (Math.abs(e.movementX) < 3 && Math.abs(e.movementY) < 3) {
+        bloomStart = performance.now();
+      }
+    });
+
+    function easeOutCubic(x) {
+      return 1 - Math.pow(1 - x, 3);
     }
+
+    function project(x, y, z, sinY, cosY, sinX, cosX, fov, cx, cy, scaleFactor) {
+      // Rotate Y
+      const rx = x * cosY - z * sinY;
+      const rz = x * sinY + z * cosY;
+      // Rotate X
+      const ry = y * cosX - rz * sinX;
+      const fz = y * sinX + rz * cosX;
+
+      const depth = fov / (fov + fz + 420);
+      return {
+        sx: cx + rx * depth * scaleFactor,
+        sy: cy + ry * depth * scaleFactor,
+        depth,
+        fz
+      };
+    }
+
+    function drawStar(x, y, r, alpha, cross) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "#fff5fb";
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (cross) {
+        ctx.strokeStyle = "rgba(255, 225, 245, 0.9)";
+        ctx.lineWidth = 0.8;
+        const len = r * 4.2;
+        ctx.beginPath();
+        ctx.moveTo(x - len, y);
+        ctx.lineTo(x + len, y);
+        ctx.moveTo(x, y - len);
+        ctx.lineTo(x, y + len);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function render(now) {
+      ctx.clearRect(0, 0, width, height);
+
+      const elapsed = (now - bloomStart) / 1000;
+      const bloom = easeOutCubic(Math.min(1, elapsed / 4.2));
+      zoom += (targetZoom - zoom) * 0.08;
+
+      if (!dragging) {
+        rotY += 0.0022;
+      }
+
+      // Draw twinkling background stars
+      for (const s of stars) {
+        const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(now * s.speed + s.phase));
+        drawStar(s.x * width, s.y * height, s.r, a, s.cross);
+      }
+
+      const cx = width * 0.5;
+      const cy = height * 0.52;
+      const baseScale = Math.min(width, height) / 680;
+      const scaleFactor = baseScale * zoom * 1.15;
+      const fov = 560;
+
+      const sinY = Math.sin(rotY);
+      const cosY = Math.cos(rotY);
+      const sinX = Math.sin(rotX);
+      const cosX = Math.cos(rotX);
+
+      // Subtle rose glow behind bloom
+      const glow = ctx.createRadialGradient(cx, cy - 35 * scaleFactor, 10, cx, cy - 35 * scaleFactor, 260 * scaleFactor);
+      glow.addColorStop(0, `rgba(255, 90, 165, ${0.22 * bloom})`);
+      glow.addColorStop(0.5, `rgba(190, 30, 110, ${0.1 * bloom})`);
+      glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
+
+      // Draw stem & leaves
+      for (const p of stemPoints) {
+        const proj = project(p.x, p.y, p.z, sinY, cosY, sinX, cosX, fov, cx, cy, scaleFactor);
+        ctx.save();
+        ctx.globalAlpha = p.alpha * Math.min(1, elapsed / 1.5);
+        ctx.fillStyle = `hsl(${152 + Math.sin(now * 0.003 + p.y) * 14}, 88%, 72%)`;
+        ctx.shadowColor = "#42ffae";
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(proj.sx, proj.sy, p.size * proj.depth * scaleFactor, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw rose petals made of "I love you, Sneha"
+      const drawList = [];
+      for (const p of textPoints) {
+        // Animate blooming outward from closed bud
+        const spread = 0.25 + 0.75 * bloom;
+        const x = p.baseX * spread;
+        const y = p.baseY + (1 - bloom) * (p.t * 45);
+        const z = p.baseZ * spread;
+
+        const proj = project(x, y, z, sinY, cosY, sinX, cosX, fov, cx, cy, scaleFactor);
+        drawList.push({ p, proj });
+      }
+
+      // Sort back-to-front
+      drawList.sort((a, b) => b.proj.fz - a.proj.fz);
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (const item of drawList) {
+        const { p, proj } = item;
+        const fontSize = Math.max(6, (8.5 + p.scale * 5.2) * proj.depth * scaleFactor);
+        const tangentAngle = Math.sin(p.theta + rotY) * 0.35;
+
+        ctx.save();
+        ctx.translate(proj.sx, proj.sy);
+        ctx.rotate(tangentAngle);
+        ctx.font = `italic ${fontSize.toFixed(1)}px Georgia, serif`;
+        ctx.fillStyle = `hsl(${p.hue}, 96%, ${p.light}%)`;
+        ctx.shadowColor = `hsla(${p.hue}, 100%, 60%, 0.75)`;
+        ctx.shadowBlur = 8 * proj.depth;
+        ctx.globalAlpha = Math.min(0.95, (0.35 + proj.depth * 0.65) * (0.2 + 0.8 * bloom));
+        ctx.fillText(p.phrase, 0, 0);
+        ctx.restore();
+      }
+
+      // Draw swirling fairy dust
+      for (const d of dust) {
+        d.angle += d.speed;
+        const x = Math.cos(d.angle) * d.dist;
+        const z = Math.sin(d.angle) * d.dist;
+        const y = d.yOffset + Math.sin(now * 0.001 + d.phase) * 18;
+        const proj = project(x, y, z, sinY, cosY, sinX, cosX, fov, cx, cy, scaleFactor);
+        const alpha = (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(now * 0.004 + d.phase))) * 0.7;
+        drawStar(proj.sx, proj.sy, d.size * proj.depth * scaleFactor, alpha, false);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
   </script>
 </body>
 </html>
