@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>I Love You, Sneha</title>
+  <title>For Sneha</title>
   <style>
     * {
       margin: 0;
@@ -12,18 +12,15 @@
     }
 
     body {
-      background: radial-gradient(circle at 50% 45%, #230820 0%, #0d0311 45%, #030106 100%);
+      background: #12061c;
       overflow: hidden;
       height: 100vh;
       width: 100vw;
       font-family: "Georgia", "Times New Roman", serif;
-      color: #fff;
-      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       user-select: none;
-    }
-
-    body:active {
-      cursor: grabbing;
     }
 
     canvas {
@@ -32,7 +29,7 @@
       height: 100%;
     }
 
-    .title {
+    .caption {
       position: fixed;
       top: 6%;
       left: 50%;
@@ -40,51 +37,63 @@
       text-align: center;
       pointer-events: none;
       z-index: 10;
-      opacity: 0;
-      animation: fadeIn 2.2s ease forwards 0.6s;
     }
 
-    .title h1 {
-      font-size: clamp(1.6rem, 4vw, 2.8rem);
+    .caption h1 {
+      font-size: clamp(1.4rem, 3.8vw, 2.4rem);
       font-weight: 400;
       letter-spacing: 0.06em;
-      color: #ffe4f1;
+      color: #ffe6f0;
       text-shadow:
-        0 0 12px rgba(255, 105, 180, 0.9),
-        0 0 28px rgba(255, 20, 147, 0.65),
-        0 0 50px rgba(255, 20, 147, 0.35);
+        0 0 10px rgba(255, 80, 140, 0.85),
+        0 0 26px rgba(255, 30, 100, 0.55);
     }
 
-    .hint {
+    .controls {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 210, 232, 0.55);
-      pointer-events: none;
+      display: flex;
+      gap: 12px;
       z-index: 10;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translate(-50%, -10px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
+    .btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 200, 225, 0.35);
+      color: #ffeaf3;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 110, 165, 0.28);
+      transform: translateY(-1px);
     }
   </style>
 </head>
 <body>
-  <div class="title">
-    <h1>I love you, Sneha</h1>
+  <div class="caption">
+    <h1>I love you, Sneha ♥</h1>
   </div>
   <canvas id="scene"></canvas>
-  <div class="hint">Drag to rotate · Scroll or pinch to zoom · Click to replay bloom</div>
+  <div class="controls">
+    <button class="btn" id="toggleBtn">Pause</button>
+    <button class="btn" id="replayBtn">Replay</button>
+  </div>
 
   <script>
     const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const replayBtn = document.getElementById("replayBtn");
 
     let width, height, dpr;
     function resize() {
@@ -98,285 +107,437 @@
     window.addEventListener("resize", resize);
     resize();
 
-    // Background stars
-    const stars = Array.from({ length: 160 }, () => ({
+    let paused = false;
+    let startTime = performance.now();
+    let elapsedAtPause = 0;
+
+    toggleBtn.addEventListener("click", () => {
+      paused = !paused;
+      if (paused) {
+        elapsedAtPause = performance.now() - startTime;
+        toggleBtn.textContent = "Play";
+      } else {
+        startTime = performance.now() - elapsedAtPause;
+        toggleBtn.textContent = "Pause";
+      }
+    });
+
+    replayBtn.addEventListener("click", () => {
+      startTime = performance.now();
+      elapsedAtPause = 0;
+      if (paused) {
+        paused = false;
+        toggleBtn.textContent = "Pause";
+      }
+    });
+
+    // Stars & sparkles
+    const stars = Array.from({ length: 110 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: Math.random() * 1.8 + 0.3,
+      r: Math.random() * 1.8 + 0.5,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.008 + Math.random() * 0.02,
-      cross: Math.random() < 0.14
+      speed: 1.5 + Math.random() * 2.5
     }));
 
-    // Floating fairy dust around the rose
-    const dust = Array.from({ length: 140 }, () => {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 40 + Math.random() * 240;
-      return {
-        angle,
-        dist,
-        yOffset: (Math.random() - 0.5) * 380,
-        speed: (Math.random() - 0.5) * 0.006,
-        size: Math.random() * 2 + 0.6,
-        phase: Math.random() * Math.PI * 2
-      };
-    });
+    // Floating hearts
+    const hearts = Array.from({ length: 26 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      size: 6 + Math.random() * 11,
+      speed: 0.03 + Math.random() * 0.05,
+      drift: Math.random() * Math.PI * 2,
+      alpha: 0.35 + Math.random() * 0.55
+    }));
 
-    // Generate rose text items arranged in 3D Fibonacci spiral petals
-    const textPoints = [];
-    const totalLayers = 320;
-    const goldenAngle = 2.399963229728653;
-
-    for (let i = 0; i < totalLayers; i++) {
-      const t = i / (totalLayers - 1); // 0 = center bud, 1 = outer petals
-      const theta = i * goldenAngle;
-      const radiusBase = Math.pow(t, 0.72) * 185;
-      const layerWave = Math.sin(t * Math.PI * 6) * 10;
-
-      // Cup shape for bud, opening into a lush rose
-      const r = radiusBase + layerWave;
-      const yCup = (1 - t) * 42 - Math.pow(t, 2.2) * 58 + Math.cos(theta * 5) * (8 * t);
-
-      const x = Math.cos(theta) * r;
-      const z = Math.sin(theta) * r;
-
-      const phrases = [
-        "I love you, Sneha",
-        "I love you Sneha ♥",
-        "Sneha, I love you",
-        "I love you, Sneha"
-      ];
-
-      textPoints.push({
-        baseX: x,
-        baseY: yCup - 35,
-        baseZ: z,
-        t,
-        theta,
-        phrase: phrases[i % phrases.length],
-        hue: 332 + (1 - t) * 20 + (Math.random() - 0.5) * 10,
-        light: 62 + (1 - t) * 24,
-        scale: 0.72 + t * 0.48
-      });
-    }
-
-    // Generate sparkling stem points
-    const stemPoints = [];
-    for (let i = 0; i < 150; i++) {
-      const s = i / 149;
-      const x = Math.sin(s * Math.PI * 0.9) * 18 - s * 10;
-      const y = 35 + s * 280;
-      const z = Math.cos(s * Math.PI * 0.5) * 8;
-      stemPoints.push({
-        x: x + (Math.random() - 0.5) * 5,
-        y,
-        z: z + (Math.random() - 0.5) * 5,
-        size: 1.2 + Math.random() * 1.8,
-        alpha: 0.5 + Math.random() * 0.5
-      });
-    }
-
-    // Generate sparkling leaves
-    function addLeaf(anchorY, dir, len, tilt) {
-      for (let i = 0; i < 120; i++) {
-        const u = Math.random(); // along leaf length
-        const v = (Math.random() - 0.5) * 2; // across width
-        const widthEnv = Math.sin(u * Math.PI) * 28;
-        const lx = dir * (u * len);
-        const ly = anchorY + v * widthEnv * 0.75 + u * tilt;
-        const lz = Math.sin(u * Math.PI) * 12 * dir;
-        stemPoints.push({
-          x: lx,
-          y: ly,
-          z: lz,
-          size: 0.9 + Math.random() * 1.7,
-          alpha: 0.45 + Math.random() * 0.55
-        });
-      }
-    }
-    addLeaf(155, -1, 95, -24);
-    addLeaf(205, 1, 105, -18);
-
-    // Interactive camera controls
-    let rotY = 0;
-    let rotX = 0.42;
-    let zoom = 1;
-    let targetZoom = 1;
-    let dragging = false;
-    let lastX = 0;
-    let lastY = 0;
-    let bloomStart = performance.now();
-
-    canvas.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      rotY += dx * 0.008;
-      rotX = Math.max(-0.5, Math.min(1.25, rotX + dy * 0.006));
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    window.addEventListener("pointerup", () => {
-      dragging = false;
-    });
-
-    canvas.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      targetZoom *= e.deltaY < 0 ? 1.12 : 0.89;
-      targetZoom = Math.max(0.65, Math.min(3.8, targetZoom));
-    }, { passive: false });
-
-    canvas.addEventListener("click", (e) => {
-      if (Math.abs(e.movementX) < 3 && Math.abs(e.movementY) < 3) {
-        bloomStart = performance.now();
-      }
-    });
-
-    function easeOutCubic(x) {
-      return 1 - Math.pow(1 - x, 3);
-    }
-
-    function project(x, y, z, sinY, cosY, sinX, cosX, fov, cx, cy, scaleFactor) {
-      // Rotate Y
-      const rx = x * cosY - z * sinY;
-      const rz = x * sinY + z * cosY;
-      // Rotate X
-      const ry = y * cosX - rz * sinX;
-      const fz = y * sinX + rz * cosX;
-
-      const depth = fov / (fov + fz + 420);
-      return {
-        sx: cx + rx * depth * scaleFactor,
-        sy: cy + ry * depth * scaleFactor,
-        depth,
-        fz
-      };
-    }
-
-    function drawStar(x, y, r, alpha, cross) {
+    function drawHeart(x, y, size, color, alpha) {
       ctx.save();
+      ctx.translate(x, y);
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = "#fff5fb";
+      ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.moveTo(0, size * 0.35);
+      ctx.bezierCurveTo(-size, -size * 0.3, -size * 0.6, -size, 0, -size * 0.35);
+      ctx.bezierCurveTo(size * 0.6, -size, size, -size * 0.3, 0, size * 0.35);
       ctx.fill();
+      ctx.restore();
+    }
 
-      if (cross) {
-        ctx.strokeStyle = "rgba(255, 225, 245, 0.9)";
-        ctx.lineWidth = 0.8;
-        const len = r * 4.2;
+    function drawSpiralBackground(t, cx, cy, scale) {
+      // Soft shifting gradient
+      const hue1 = 328 + Math.sin(t * 0.4) * 18;
+      const hue2 = 278 + Math.cos(t * 0.35) * 18;
+      const bg = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(width, height) * 0.72);
+      bg.addColorStop(0, `hsl(${hue1}, 55%, 18%)`);
+      bg.addColorStop(0.55, `hsl(${hue2}, 48%, 10%)`);
+      bg.addColorStop(1, "#07020d");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, width, height);
+
+      // Rotating doodle spiral lines
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(t * 0.12);
+      for (let arm = 0; arm < 3; arm++) {
+        ctx.save();
+        ctx.rotate((arm * Math.PI * 2) / 3);
         ctx.beginPath();
-        ctx.moveTo(x - len, y);
-        ctx.lineTo(x + len, y);
-        ctx.moveTo(x, y - len);
-        ctx.lineTo(x, y + len);
+        for (let i = 0; i < 160; i++) {
+          const angle = i * 0.14;
+          const radius = i * 2.45 * scale;
+          const x = Math.cos(angle) * radius;
+          const y = Math.sin(angle) * radius;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = arm % 2 === 0
+          ? "rgba(255, 160, 205, 0.14)"
+          : "rgba(255, 220, 238, 0.09)";
+        ctx.lineWidth = 2.2 * scale;
+        ctx.lineCap = "round";
         ctx.stroke();
+        ctx.restore();
       }
       ctx.restore();
     }
 
+    function strokeDoodle(pathFn, color, widthPx) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = widthPx;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      pathFn();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Boy wearing a white hoodie
+    function drawBoy(x, y, s, t, reachProgress) {
+      const bob = Math.sin(t * 2.2) * 3 * s;
+      ctx.save();
+      ctx.translate(x, y + bob);
+
+      // Soft shadow
+      ctx.fillStyle = "rgba(0,0,0,0.28)";
+      ctx.beginPath();
+      ctx.ellipse(0, 118 * s, 32 * s, 8 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legs (dark jeans)
+      strokeDoodle(() => {
+        ctx.moveTo(-12 * s, 60 * s);
+        ctx.lineTo(-14 * s, 112 * s);
+        ctx.moveTo(12 * s, 60 * s);
+        ctx.lineTo(14 * s, 112 * s);
+      }, "#25293b", 16 * s);
+
+      // Shoes
+      ctx.fillStyle = "#f4f6fb";
+      ctx.beginPath();
+      ctx.ellipse(-14 * s, 114 * s, 11 * s, 5 * s, 0, 0, Math.PI * 2);
+      ctx.ellipse(14 * s, 114 * s, 11 * s, 5 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // White hoodie body
+      ctx.fillStyle = "#f7f8fc";
+      ctx.strokeStyle = "#d3d8e6";
+      ctx.lineWidth = 2.5 * s;
+      ctx.beginPath();
+      ctx.roundRect(-30 * s, -8 * s, 60 * s, 72 * s, 20 * s);
+      ctx.fill();
+      ctx.stroke();
+
+      // Hoodie front pocket
+      ctx.fillStyle = "#eceff6";
+      ctx.beginPath();
+      ctx.roundRect(-18 * s, 34 * s, 36 * s, 18 * s, 7 * s);
+      ctx.fill();
+      ctx.stroke();
+
+      // Hoodie drawstrings
+      strokeDoodle(() => {
+        ctx.moveTo(-8 * s, -4 * s);
+        ctx.lineTo(-9 * s, 20 * s);
+        ctx.moveTo(8 * s, -4 * s);
+        ctx.lineTo(9 * s, 18 * s);
+      }, "#cbd2e0", 2.6 * s);
+
+      // Left arm (relaxed)
+      strokeDoodle(() => {
+        ctx.moveTo(-26 * s, 6 * s);
+        ctx.quadraticCurveTo(-40 * s, 32 * s, -32 * s, 54 * s);
+      }, "#f7f8fc", 14 * s);
+      ctx.fillStyle = "#f2c6a6";
+      ctx.beginPath();
+      ctx.arc(-32 * s, 56 * s, 7 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Right arm (reaching toward girl to hold hands)
+      const handX = (26 + reachProgress * 34) * s;
+      const handY = (44 - Math.sin(t * 2.2) * 2) * s;
+      strokeDoodle(() => {
+        ctx.moveTo(26 * s, 6 * s);
+        ctx.quadraticCurveTo(38 * s, 24 * s, handX, handY);
+      }, "#f7f8fc", 14 * s);
+      ctx.fillStyle = "#f2c6a6";
+      ctx.beginPath();
+      ctx.arc(handX, handY, 7 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hood behind neck
+      ctx.fillStyle = "#e7ebf4";
+      ctx.beginPath();
+      ctx.ellipse(0, -10 * s, 26 * s, 13 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = "#f2c6a6";
+      ctx.strokeStyle = "#3c231c";
+      ctx.lineWidth = 2.4 * s;
+      ctx.beginPath();
+      ctx.arc(0, -34 * s, 25 * s, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Short dark hair
+      ctx.fillStyle = "#1c1721";
+      ctx.beginPath();
+      ctx.arc(0, -42 * s, 24 * s, Math.PI * 0.98, Math.PI * 2.02);
+      ctx.quadraticCurveTo(18 * s, -56 * s, 0, -56 * s);
+      ctx.quadraticCurveTo(-20 * s, -56 * s, -24 * s, -40 * s);
+      ctx.fill();
+
+      // Cute eyes & blush & smile
+      ctx.fillStyle = "#1c1721";
+      ctx.beginPath();
+      ctx.arc(-8 * s, -34 * s, 2.7 * s, 0, Math.PI * 2);
+      ctx.arc(8 * s, -34 * s, 2.7 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255, 110, 140, 0.45)";
+      ctx.beginPath();
+      ctx.ellipse(-14 * s, -27 * s, 5 * s, 3 * s, 0, 0, Math.PI * 2);
+      ctx.ellipse(14 * s, -27 * s, 5 * s, 3 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      strokeDoodle(() => {
+        ctx.arc(0, -28 * s, 6.5 * s, 0.15 * Math.PI, 0.85 * Math.PI);
+      }, "#3c231c", 2.1 * s);
+
+      ctx.restore();
+    }
+
+    // Girl wearing red saree, red kacher churi, and straight black hair
+    function drawGirl(x, y, s, t, reachProgress) {
+      const bob = Math.sin(t * 2.2 + 0.5) * 3 * s;
+      const sway = Math.sin(t * 1.8) * 5 * s;
+      ctx.save();
+      ctx.translate(x, y + bob);
+
+      // Soft shadow
+      ctx.fillStyle = "rgba(0,0,0,0.28)";
+      ctx.beginPath();
+      ctx.ellipse(0, 118 * s, 36 * s, 8 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Straight long black hair (back layer)
+      ctx.fillStyle = "#100c14";
+      ctx.beginPath();
+      ctx.moveTo(-25 * s, -42 * s);
+      ctx.lineTo(-27 * s + sway * 0.4, 24 * s);
+      ctx.quadraticCurveTo(0, 34 * s, 27 * s + sway * 0.4, 24 * s);
+      ctx.lineTo(25 * s, -42 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      // Red saree lower drape (pleats)
+      const sareeGrad = ctx.createLinearGradient(-30 * s, -8 * s, 36 * s, 114 * s);
+      sareeGrad.addColorStop(0, "#d91636");
+      sareeGrad.addColorStop(0.55, "#b30e2a");
+      sareeGrad.addColorStop(1, "#8c0a20");
+      ctx.fillStyle = sareeGrad;
+      ctx.strokeStyle = "#5c0514";
+      ctx.lineWidth = 2.2 * s;
+      ctx.beginPath();
+      ctx.moveTo(-22 * s, 20 * s);
+      ctx.lineTo(22 * s, 20 * s);
+      ctx.lineTo(34 * s + sway * 0.5, 114 * s);
+      ctx.lineTo(-34 * s + sway * 0.5, 114 * s);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Golden border along bottom of saree
+      ctx.strokeStyle = "#f4c95d";
+      ctx.lineWidth = 4.5 * s;
+      ctx.beginPath();
+      ctx.moveTo(-33 * s + sway * 0.5, 108 * s);
+      ctx.lineTo(33 * s + sway * 0.5, 108 * s);
+      ctx.stroke();
+
+      // Saree pleats lines
+      strokeDoodle(() => {
+        ctx.moveTo(-8 * s, 26 * s);
+        ctx.lineTo(-13 * s + sway * 0.5, 108 * s);
+        ctx.moveTo(0, 26 * s);
+        ctx.lineTo(0 + sway * 0.5, 108 * s);
+        ctx.moveTo(8 * s, 26 * s);
+        ctx.lineTo(13 * s + sway * 0.5, 108 * s);
+      }, "rgba(255, 195, 120, 0.32)", 1.6 * s);
+
+      // Red blouse (upper torso)
+      ctx.fillStyle = "#c91432";
+      ctx.strokeStyle = "#5c0514";
+      ctx.lineWidth = 2.2 * s;
+      ctx.beginPath();
+      ctx.roundRect(-22 * s, -6 * s, 44 * s, 30 * s, 10 * s);
+      ctx.fill();
+      ctx.stroke();
+
+      // Diagonal red saree pallu across chest & flowing side
+      ctx.fillStyle = "#e01b3d";
+      ctx.beginPath();
+      ctx.moveTo(-22 * s, -6 * s);
+      ctx.lineTo(12 * s, -6 * s);
+      ctx.lineTo(28 * s, 44 * s);
+      ctx.lineTo(-8 * s, 44 * s);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#f4c95d";
+      ctx.lineWidth = 2.8 * s;
+      ctx.beginPath();
+      ctx.moveTo(-22 * s, -6 * s);
+      ctx.lineTo(26 * s, 42 * s);
+      ctx.stroke();
+
+      // Helper for red kacher churi (glass bangles)
+      function drawBangles(bx, by, angle) {
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(angle);
+        for (let i = -2; i <= 2; i++) {
+          ctx.strokeStyle = i % 2 === 0 ? "#ff2647" : "#f4c95d";
+          ctx.lineWidth = i % 2 === 0 ? 2.4 * s : 1.3 * s;
+          ctx.beginPath();
+          ctx.ellipse(i * 3.1 * s, 0, 1.8 * s, 5.2 * s, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Left arm (reaching toward boy to hold hands)
+      const handX = (-22 - reachProgress * 34) * s;
+      const handY = (44 - Math.sin(t * 2.2) * 2) * s;
+      strokeDoodle(() => {
+        ctx.moveTo(-22 * s, 6 * s);
+        ctx.quadraticCurveTo(-34 * s, 26 * s, handX, handY);
+      }, "#f5cca9", 9 * s);
+      drawBangles(handX + 10 * s, handY - 5 * s, -0.55);
+      ctx.fillStyle = "#f5cca9";
+      ctx.beginPath();
+      ctx.arc(handX, handY, 6.4 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Right arm with red kacher churi
+      strokeDoodle(() => {
+        ctx.moveTo(22 * s, 6 * s);
+        ctx.quadraticCurveTo(36 * s, 30 * s, 29 * s, 52 * s);
+      }, "#f5cca9", 9 * s);
+      drawBangles(30 * s, 43 * s, 0.25);
+      ctx.fillStyle = "#f5cca9";
+      ctx.beginPath();
+      ctx.arc(29 * s, 53 * s, 6.4 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = "#f5cca9";
+      ctx.strokeStyle = "#3c231c";
+      ctx.lineWidth = 2.2 * s;
+      ctx.beginPath();
+      ctx.arc(0, -32 * s, 24 * s, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Straight black hair front parting & top
+      ctx.fillStyle = "#100c14";
+      ctx.beginPath();
+      ctx.arc(0, -36 * s, 24.5 * s, Math.PI, Math.PI * 2);
+      ctx.lineTo(25 * s, -22 * s);
+      ctx.quadraticCurveTo(16 * s, -36 * s, 0, -40 * s);
+      ctx.quadraticCurveTo(-16 * s, -36 * s, -25 * s, -22 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      // Red bindi
+      ctx.fillStyle = "#e01b3d";
+      ctx.beginPath();
+      ctx.arc(0, -36 * s, 2.4 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes, blush & smile
+      ctx.fillStyle = "#1c1721";
+      ctx.beginPath();
+      ctx.arc(-8 * s, -31 * s, 2.7 * s, 0, Math.PI * 2);
+      ctx.arc(8 * s, -31 * s, 2.7 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255, 100, 130, 0.45)";
+      ctx.beginPath();
+      ctx.ellipse(-13.5 * s, -24.5 * s, 5 * s, 3 * s, 0, 0, Math.PI * 2);
+      ctx.ellipse(13.5 * s, -24.5 * s, 5 * s, 3 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      strokeDoodle(() => {
+        ctx.arc(0, -25.5 * s, 6 * s, 0.15 * Math.PI, 0.85 * Math.PI);
+      }, "#3c231c", 2 * s);
+
+      ctx.restore();
+    }
+
     function render(now) {
-      ctx.clearRect(0, 0, width, height);
-
-      const elapsed = (now - bloomStart) / 1000;
-      const bloom = easeOutCubic(Math.min(1, elapsed / 4.2));
-      zoom += (targetZoom - zoom) * 0.08;
-
-      if (!dragging) {
-        rotY += 0.0022;
-      }
-
-      // Draw twinkling background stars
-      for (const s of stars) {
-        const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(now * s.speed + s.phase));
-        drawStar(s.x * width, s.y * height, s.r, a, s.cross);
-      }
-
+      const elapsed = paused ? elapsedAtPause / 1000 : (now - startTime) / 1000;
       const cx = width * 0.5;
-      const cy = height * 0.52;
-      const baseScale = Math.min(width, height) / 680;
-      const scaleFactor = baseScale * zoom * 1.15;
-      const fov = 560;
+      const cy = height * 0.54;
+      const scale = Math.min(width, height) / 620;
 
-      const sinY = Math.sin(rotY);
-      const cosY = Math.cos(rotY);
-      const sinX = Math.sin(rotX);
-      const cosX = Math.cos(rotX);
+      // 1. Swirling spiral background
+      drawSpiralBackground(elapsed, cx, cy, scale);
 
-      // Subtle rose glow behind bloom
-      const glow = ctx.createRadialGradient(cx, cy - 35 * scaleFactor, 10, cx, cy - 35 * scaleFactor, 260 * scaleFactor);
-      glow.addColorStop(0, `rgba(255, 90, 165, ${0.22 * bloom})`);
-      glow.addColorStop(0.5, `rgba(190, 30, 110, ${0.1 * bloom})`);
-      glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
-
-      // Draw stem & leaves
-      for (const p of stemPoints) {
-        const proj = project(p.x, p.y, p.z, sinY, cosY, sinX, cosX, fov, cx, cy, scaleFactor);
-        ctx.save();
-        ctx.globalAlpha = p.alpha * Math.min(1, elapsed / 1.5);
-        ctx.fillStyle = `hsl(${152 + Math.sin(now * 0.003 + p.y) * 14}, 88%, 72%)`;
-        ctx.shadowColor = "#42ffae";
-        ctx.shadowBlur = 8;
+      // 2. Twinkling stars
+      for (const st of stars) {
+        const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(elapsed * st.speed + st.phase));
+        ctx.fillStyle = `rgba(255, 240, 248, ${a})`;
         ctx.beginPath();
-        ctx.arc(proj.sx, proj.sy, p.size * proj.depth * scaleFactor, 0, Math.PI * 2);
+        ctx.arc(st.x * width, st.y * height, st.r * scale, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
 
-      // Draw rose petals made of "I love you, Sneha"
-      const drawList = [];
-      for (const p of textPoints) {
-        // Animate blooming outward from closed bud
-        const spread = 0.25 + 0.75 * bloom;
-        const x = p.baseX * spread;
-        const y = p.baseY + (1 - bloom) * (p.t * 45);
-        const z = p.baseZ * spread;
+      // 3. Scene walk-in & hand-holding transition
+      const walkProgress = Math.min(1, elapsed / 2.8);
+      const easeWalk = 1 - Math.pow(1 - walkProgress, 3);
+      const reachProgress = Math.min(1, Math.max(0, (elapsed - 2.4) / 1.4));
 
-        const proj = project(x, y, z, sinY, cosY, sinX, cosX, fov, cx, cy, scaleFactor);
-        drawList.push({ p, proj });
+      const boyX = cx - (210 - easeWalk * 138) * scale;
+      const girlX = cx + (210 - easeWalk * 138) * scale;
+      const groundY = cy + 28 * scale;
+
+      // Glowing heart burst once hands meet
+      if (reachProgress > 0.65) {
+        const pulse = 1 + Math.sin(elapsed * 4.5) * 0.12;
+        drawHeart(cx, groundY - 58 * scale, 22 * scale * pulse, "#ff4d7d", 0.9);
       }
 
-      // Sort back-to-front
-      drawList.sort((a, b) => b.proj.fz - a.proj.fz);
+      // 4. Characters
+      drawBoy(boyX, groundY, scale * 1.12, elapsed, reachProgress);
+      drawGirl(girlX, groundY, scale * 1.1, elapsed, reachProgress);
 
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      for (const item of drawList) {
-        const { p, proj } = item;
-        const fontSize = Math.max(6, (8.5 + p.scale * 5.2) * proj.depth * scaleFactor);
-        const tangentAngle = Math.sin(p.theta + rotY) * 0.35;
-
-        ctx.save();
-        ctx.translate(proj.sx, proj.sy);
-        ctx.rotate(tangentAngle);
-        ctx.font = `italic ${fontSize.toFixed(1)}px Georgia, serif`;
-        ctx.fillStyle = `hsl(${p.hue}, 96%, ${p.light}%)`;
-        ctx.shadowColor = `hsla(${p.hue}, 100%, 60%, 0.75)`;
-        ctx.shadowBlur = 8 * proj.depth;
-        ctx.globalAlpha = Math.min(0.95, (0.35 + proj.depth * 0.65) * (0.2 + 0.8 * bloom));
-        ctx.fillText(p.phrase, 0, 0);
-        ctx.restore();
-      }
-
-      // Draw swirling fairy dust
-      for (const d of dust) {
-        d.angle += d.speed;
-        const x = Math.cos(d.angle) * d.dist;
-        const z = Math.sin(d.angle) * d.dist;
-        const y = d.yOffset + Math.sin(now * 0.001 + d.phase) * 18;
-        const proj = project(x, y, z, sinY, cosY, sinX, cosX, fov, cx, cy, scaleFactor);
-        const alpha = (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(now * 0.004 + d.phase))) * 0.7;
-        drawStar(proj.sx, proj.sy, d.size * proj.depth * scaleFactor, alpha, false);
+      // 5. Floating hearts
+      for (const h of hearts) {
+        const yPos = ((h.y - elapsed * h.speed) % 1 + 1) % 1;
+        const xPos = h.x * width + Math.sin(elapsed * 1.3 + h.drift) * 20;
+        drawHeart(xPos, yPos * height, h.size * scale, "#ff6b98", h.alpha);
       }
 
       requestAnimationFrame(render);
